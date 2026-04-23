@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Œuvres — Constellation</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════════════════════════════
+   VARIABLES
+══════════════════════════════════════ */
+:root {
+  --night:  #080c12;
+  --ink:    #121929;
+  --gold:   #f18d37;
+  --gold-l: #e8c07a;
+  --cream:  #f7f3ec;
+  --mist:   #d8cfc2;
+  --white:  #ffffff;
+  --r:      2px;
+
+   --nav-bg: #ffffff;
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.95);
+  --nav-text: #2c3e50;
+  --nav-text-hover: #e67e22;
+  --gold-hover: #c49464;
+  --mobile-bg: #1a1a2e;
+  --mobile-text: #ffffff;
+  --shadow-nav: 0 2px 20px rgba(0, 0, 0, 0.08);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --nav-height: 80px;
+}
+
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--ink);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════
+   CURSOR
+══════════════════════════════════════ */
+#cur {
+  position: fixed;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  opacity: 0;
+  transition: opacity .3s;
+  box-shadow: 0 0 14px 5px rgba(201,150,58,.3);
+}
+#cur-ring {
+  position: fixed;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,150,58,.4);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  opacity: 0;
+  transition: opacity .3s, width .2s, height .2s, border-color .2s;
+}
+body:hover #cur, body:hover #cur-ring { opacity: 1; }
+body.hovering-card #cur-ring {
+  width: 60px; height: 60px;
+  border-color: rgba(201,150,58,.7);
+}
+
+/* ============================================
+   NAVIGATION PRINCIPALE
+   ============================================ */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  padding: 0 2rem;
+  box-shadow: var(--shadow-nav);
+  z-index: 1000;
+  transition: var(--transition-smooth);
+}
+
+.site-nav.scrolled {
+  background: var(--nav-bg-scrolled);
+  backdrop-filter: blur(10px);
+  height: 70px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ============================================
+   LOGO / BRAND
+   ============================================ */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.nav-brand:hover {
+  transform: scale(1.05);
+}
+
+.nav-brand img {
+  width: 70px;
+  height: auto;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  transition: var(--transition-smooth);
+}
+.site-nav li{
+  color: white;
+}
+.site-nav.scrolled .nav-brand img {
+  width: 55px;
+}
+
+
+
+/* ============================================
+   LIENS DE NAVIGATION (DESKTOP)
+   ============================================ */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.site-nav.scrolled .nav-links a {
+  color: var(--nav-text);
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: white;
+  letter-spacing: 0.02em;
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+/* Effet de soulignement animé */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: var(--transition-smooth);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.nav-links a:hover {
+  color: var(--nav-text-hover);
+  background: rgba(212, 165, 116, 0.08);
+}
+
+.nav-links a:hover::after {
+  width: 60%;
+}
+
+/* Lien actif */
+/* .nav-links a.active {
+  color: var(--gold);
+  background: rgba(212, 165, 116, 0.12);
+}
+
+.nav-links a.active::after {
+  width: 60%;
+} */
+
+/* ============================================
+   BOUTON DON (DESKTOP)
+   ============================================ */
+.btn-don {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #f18d37;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 50px;
+  border: 2px solid var(--gold);
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+  white-space: nowrap;
+}
+
+.btn-don:hover {
+  background: transparent;
+  color: var(--gold) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(212, 165, 116, 0.4);
+}
+
+.btn-don::after {
+  content: '→';
+  transition: transform 0.3s ease;
+}
+
+.btn-don:hover::after {
+  transform: translateX(4px);
+}
+
+/* ============================================
+   BOUTON TOGGLE (MOBILE)
+   ============================================ */
+.nav-toggler {
+  display: none;
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  color: var(--gold);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-toggler:hover {
+  background: var(--gold);
+  color: white;
+  transform: rotate(90deg);
+}
+
+.nav-toggler.active {
+  background: var(--gold);
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* ============================================
+   MENU MOBILE
+   ============================================ */
+.nav-mobile {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--mobile-bg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 999;
+  overflow-y: auto;
+}
+
+.nav-mobile.open {
+  transform: translateX(0);
+}
+
+.nav-mobile a {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  color: var(--mobile-text);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 12px;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-mobile a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+  border-radius: 0 4px 4px 0;
+}
+
+.nav-mobile a:hover {
+  background: rgba(212, 165, 116, 0.15);
+  padding-left: 2rem;
+  color: var(--gold);
+}
+
+.nav-mobile a:hover::before {
+  transform: scaleY(1);
+}
+
+/* Bouton spécial don mobile */
+.nav-mobile a[href="#don"] {
+  margin-top: 1rem;
+  background: var(--gold);
+  color: white !important;
+  font-weight: 600;
+  justify-content: center;
+  border: 2px solid var(--gold);
+}
+
+.nav-mobile a[href="#don"]:hover {
+  background: transparent;
+  color: var(--gold) !important;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1199.98px) {
+  .nav-links,
+  .btn-don {
+    display: none !important;
+  }
+  
+  .nav-toggler {
+    display: flex;
+  }
+  
+  .site-nav {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  :root {
+    --nav-height: 70px;
+  }
+  
+  .nav-brand img {
+    width: 55px;
+  }
+  
+  .nav-mobile {
+    padding: 1.5rem;
+  }
+  
+  .nav-mobile a {
+    font-size: 1rem;
+    padding: 0.875rem 1.25rem;
+  }
+}
+
+/* ============================================
+   ANIMATIONS ENTRÉE
+   ============================================ */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-nav {
+  animation: fadeInDown 0.6s ease-out;
+}
+
+.nav-mobile a {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.nav-mobile.open a {
+  animation: slideInRight 0.4s ease forwards;
+}
+
+.nav-mobile.open a:nth-child(1) { animation-delay: 0.05s; }
+.nav-mobile.open a:nth-child(2) { animation-delay: 0.1s; }
+.nav-mobile.open a:nth-child(3) { animation-delay: 0.15s; }
+.nav-mobile.open a:nth-child(4) { animation-delay: 0.2s; }
+.nav-mobile.open a:nth-child(5) { animation-delay: 0.25s; }
+.nav-mobile.open a:nth-child(6) { animation-delay: 0.3s; }
+.nav-mobile.open a:nth-child(7) { animation-delay: 0.35s; }
+.nav-mobile.open a:nth-child(8) { animation-delay: 0.4s; }
+.nav-mobile.open a:nth-child(9) { animation-delay: 0.45s; }
+.nav-mobile.open a:nth-child(10) { animation-delay: 0.5s; }
+
+@keyframes slideInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Overlay sombre quand menu mobile ouvert */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+  z-index: 998;
+}
+
+.nav-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* ══════════════════════════════════════
+   HERO BANNER
+══════════════════════════════════════ */
+.page-hero {
+  padding-top: 68px;
+  background: var(--night);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated star field */
+.starfield {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.starfield canvas { position: absolute; inset: 0; }
+
+.hero-inner {
+  position: relative; z-index: 2;
+  padding: 5rem 0 4rem;
+  text-align: center;
+}
+
+.breadcrumb-trail {
+  display: flex; justify-content: center;
+  gap: .5rem; align-items: center;
+  font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,.25); margin-bottom: 1.5rem;
+}
+.breadcrumb-trail a { color: rgba(255,255,255,.25); text-decoration: none; }
+.breadcrumb-trail a:hover { color: var(--gold); }
+.breadcrumb-trail .sep { color: rgba(255,255,255,.15); }
+.breadcrumb-trail .current { color: var(--gold); }
+
+.page-eyebrow {
+  font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; margin-bottom: .9rem;
+}
+.page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 300; line-height: 1.05; color: var(--white);
+}
+.page-title em { color: var(--gold); font-style: italic; }
+.page-sub {
+  font-size: .95rem; font-weight: 300;
+  color: var(--white); line-height: 1.85;
+  max-width: 540px; margin: 1.2rem auto 0;
+}
+
+/* Count badge */
+.count-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 1px solid rgba(201,150,58,.25);
+  background: rgba(201,150,58,.07);
+  padding: .5rem 1.2rem; border-radius: 100px;
+  font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gold); margin-top: 2rem;
+}
+.count-badge span { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; }
+
+/* Divider line */
+.hero-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,150,58,.25), transparent);
+  margin-top: 3rem;
+}
+
+/* ══════════════════════════════════════
+   CONTROLS BAR (sticky)
+══════════════════════════════════════ */
+.controls-bar {
+  position: sticky; top: 68px; z-index: 700;
+  background: rgba(18,25,41,.96);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  backdrop-filter: blur(16px);
+  padding: 1rem 0;
+}
+.controls-inner {
+  display: flex; align-items: center;
+  gap: 1rem; flex-wrap: wrap;
+}
+
+/* Search */
+.search-wrap {
+  position: relative; flex: 0 0 220px;
+}
+.search-input {
+  width: 100%;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--r);
+  padding: .55rem .9rem .55rem 2.4rem;
+  font-family: 'Jost', sans-serif;
+  font-size: .82rem; color: var(--white);
+  outline: none;
+  transition: border-color .2s;
+}
+.search-input::placeholder { color: rgba(255,255,255,.25); }
+.search-input:focus { border-color: rgba(201,150,58,.5); }
+.search-icon {
+  position: absolute; left: .75rem; top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,.25); font-size: .85rem;
+  pointer-events: none;
+}
+
+/* Filter pills */
+.filter-group { display: flex; gap: .4rem; flex-wrap: wrap; }
+.f-pill {
+  background: black;
+  border: 1px solid rgba(255,255,255,.1);
+  color: rgba(255,255,255,.38);
+  font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+  padding: .38rem 1rem; border-radius: 100px;
+  cursor: pointer; font-family: 'Jost', sans-serif; font-weight: 500;
+  transition: all .2s; white-space: nowrap;
+}
+.f-pill:hover { border-color: rgba(201,150,58,.35); color: rgba(255,255,255,.6); }
+.f-pill.on { background: var(--gold); border-color: var(--gold); color: var(--night); }
+
+/* Separator */
+.ctrl-sep { width: 1px; height: 28px; background: rgba(255,255,255,.08); flex-shrink: 0; }
+
+/* View toggle */
+.view-toggle { display: flex; gap: .35rem; margin-left: auto; }
+.v-btn {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: transparent;
+  border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: rgba(255,255,255,.3);
+  transition: all .2s;
+}
+.v-btn:hover { border-color: rgba(201,150,58,.4); color: rgba(255,255,255,.6); }
+.v-btn.on { background: rgba(201,150,58,.15); border-color: rgba(201,150,58,.5); color: var(--gold); }
+
+/* Sort select */
+.sort-sel {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--r);
+  padding: .45rem .9rem;
+  font-family: 'Jost', sans-serif;
+  font-size: .72rem; color: rgba(255,255,255,.5);
+  outline: none; cursor: pointer;
+  transition: border-color .2s;
+}
+.sort-sel:focus { border-color: rgba(201,150,58,.5); }
+.sort-sel option { background: var(--ink); }
+
+/* ══════════════════════════════════════
+   ACTIVE FILTERS STRIP
+══════════════════════════════════════ */
+.active-filters {
+  display: none; gap: .5rem; align-items: center;
+  padding: .7rem 0 0;
+  flex-wrap: wrap;
+}
+.active-filters.show { display: flex; }
+.af-label { font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.25); }
+.af-tag {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(201,150,58,.12); border: 1px solid rgba(201,150,58,.3);
+  color: var(--gold); font-size: .65rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: .28rem .75rem; border-radius: 100px; cursor: pointer;
+  transition: background .2s;
+}
+.af-tag:hover { background: rgba(201,150,58,.2); }
+.af-tag .x { font-size: .7rem; opacity: .6; }
+.af-clear {
+  font-size: .65rem; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255,255,255,.2); text-decoration: underline;
+  cursor: pointer; padding: 0 .5rem;
+}
+.af-clear:hover { color: rgba(255,255,255,.5); }
+
+/* ══════════════════════════════════════
+   RESULTS INFO
+══════════════════════════════════════ */
+.results-info {
+  padding: 1.5rem 0 .5rem;
+  font-size: .75rem; color: black;
+  letter-spacing: .06em;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .5rem;
+}
+.results-info strong { color: black; }
+
+/* ══════════════════════════════════════
+   GALLERY — MASONRY VIEW
+══════════════════════════════════════ */
+.gallery-section { padding: 0 0 6rem; background: white; }
+
+#gallery-masonry {
+  column-count: 4;
+  column-gap: 10px;
+  transition: opacity .3s;
+}
+#gallery-masonry.filtering { opacity: .4; }
+
+.art-card {
+  break-inside: avoid;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  cursor: pointer;
+  display: block;
+}
+
+.art-card img {
+  width: 100%; display: block;
+  transition: transform .5s ease, filter .4s ease;
+}
+.art-card:hover img { transform: scale(1.05); filter: brightness(.78); }
+body.hovering-card .art-card:hover img { transform: scale(1.07); }
+
+.art-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,12,18,.88) 0%, rgba(8,12,18,.15) 55%, transparent 100%);
+  opacity: 0; transition: opacity .35s;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 1.2rem;
+}
+.art-card:hover .art-overlay { opacity: 1; }
+
+.art-country {
+  display: inline-block;
+  font-size: .6rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid rgba(201,150,58,.4);
+  padding: 2px 8px; border-radius: 100px;
+  margin-bottom: .4rem; font-weight: 500;
+}
+.art-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-style: italic; color: var(--white);
+  line-height: 1.35; margin-bottom: .2rem;
+}
+.art-meta {
+  font-size: .65rem; color: rgba(255,255,255,.4);
+  letter-spacing: .06em;
+}
+
+/* Top-right like btn */
+.art-like {
+  position: absolute; top: .75rem; right: .75rem;
+  width: 32px; height: 32px;
+  background: rgba(8,12,18,.5);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.4); font-size: .8rem;
+  opacity: 0; transition: opacity .3s, background .2s, color .2s;
+  cursor: pointer;
+}
+.art-card:hover .art-like { opacity: 1; }
+.art-like.liked { color: #e84a4a; border-color: rgba(232,74,74,.4); background: rgba(232,74,74,.12); opacity: 1; }
+.art-like:hover { background: rgba(232,74,74,.15); color: #e84a4a; }
+
+/* Zoom icon center */
+.art-zoom {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(.7);
+  width: 48px; height: 48px;
+  background: rgba(201,150,58,.15);
+  border: 1px solid rgba(201,150,58,.5);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 1.1rem;
+  opacity: 0;
+  transition: opacity .35s, transform .35s;
+}
+.art-card:hover .art-zoom { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+
+/* ══════════════════════════════════════
+   GRID VIEW
+══════════════════════════════════════ */
+#gallery-grid {
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+#gallery-grid.show { display: grid; }
+#gallery-masonry.hidden { display: none; }
+
+.grid-card {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .3s, border-color .3s;
+}
+.grid-card:hover { transform: translateY(-4px); border-color: rgba(201,150,58,.3); }
+.grid-card img { width: 100%; height: 220px; object-fit: cover; display: block; transition: filter .3s; }
+.grid-card:hover img { filter: brightness(.88); }
+.grid-body { padding: 1rem; }
+.grid-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-style: italic;
+  color: var(--white); margin-bottom: .3rem;
+}
+.grid-meta { font-size: .7rem; color: rgba(255,255,255,.3); }
+.grid-tag {
+  display: inline-block;
+  font-size: .58rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid rgba(201,150,58,.3);
+  padding: 2px 7px; border-radius: 100px;
+  margin-top: .5rem;
+}
+
+/* ══════════════════════════════════════
+   LIST VIEW
+══════════════════════════════════════ */
+#gallery-list {
+  display: none; flex-direction: column; gap: 6px;
+}
+#gallery-list.show { display: flex; }
+
+.list-card {
+  display: flex; align-items: center; gap: 1.5rem;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 4px; padding: .9rem 1.2rem;
+  cursor: pointer;
+  transition: border-color .25s, background .25s;
+}
+.list-card:hover { border-color: rgba(201,150,58,.3); background: rgba(201,150,58,.04); }
+.list-thumb {
+  width: 80px; height: 60px; border-radius: 2px;
+  object-fit: cover; flex-shrink: 0;
+  transition: transform .3s;
+}
+.list-card:hover .list-thumb { transform: scale(1.04); }
+.list-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; font-style: italic; color: var(--white);
+  margin-bottom: .2rem;
+}
+.list-meta { font-size: .72rem; color: rgba(255,255,255,.3); }
+.list-tag {
+  font-size: .6rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gold); background: rgba(201,150,58,.1);
+  border: 1px solid rgba(201,150,58,.3);
+  padding: 2px 8px; border-radius: 100px; margin-left: .5rem;
+}
+.list-card .ms-auto { color: rgba(255,255,255,.15); font-size: .85rem; transition: color .2s; }
+.list-card:hover .ms-auto { color: var(--gold); }
+
+/* No results */
+#no-results {
+  display: none; text-align: center; padding: 5rem 0;
+  color: rgba(255,255,255,.25);
+}
+#no-results.show { display: block; }
+#no-results .nr-icon { font-size: 3rem; margin-bottom: 1rem; opacity: .3; }
+#no-results p { font-size: .9rem; font-weight: 300; }
+
+/* ══════════════════════════════════════
+   LOAD MORE
+══════════════════════════════════════ */
+.load-more-wrap { text-align: center; padding: 3rem 0 0; }
+.btn-load {
+  display: inline-flex; align-items: center; gap: .6rem;
+  border: 1px solid rgba(201,150,58,.3);
+  color: var(--gold); background: transparent;
+  font-family: 'Jost', sans-serif;
+  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+  padding: .9rem 2.8rem; border-radius: var(--r);
+  cursor: pointer; transition: background .2s, color .2s;
+}
+.btn-load:hover { background: rgba(201,150,58,.1); color: var(--gold-l); }
+.btn-load.loading { opacity: .5; pointer-events: none; }
+
+/* ══════════════════════════════════════
+   LIGHTBOX
+══════════════════════════════════════ */
+#lightbox {
+  position: fixed; inset: 0;
+  z-index: 9000;
+  background: rgba(8,12,18,.96);
+  backdrop-filter: blur(24px);
+  display: none;
+  align-items: center; justify-content: center;
+}
+#lightbox.open { display: flex; }
+
+.lb-close {
+  position: absolute; top: 1.5rem; right: 1.8rem;
+  width: 44px; height: 44px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%; background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.6); font-size: 1.1rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background .2s, border-color .2s;
+  z-index: 2;
+}
+.lb-close:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.35); color: #fff; }
+
+.lb-prev, .lb-next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 52px; height: 52px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%; background: rgba(255,255,255,.05);
+  color: rgba(255,255,255,.5); font-size: 1.1rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background .2s, color .2s;
+  z-index: 2;
+}
+.lb-prev { left: 1.5rem; }
+.lb-next { right: 1.5rem; }
+.lb-prev:hover, .lb-next:hover { background: var(--gold); border-color: var(--gold); color: var(--night); }
+
+.lb-body {
+  display: flex; align-items: center; gap: 3rem;
+  max-width: 1100px; width: 95%;
+  position: relative; z-index: 1;
+  animation: lbIn .35s cubic-bezier(.16,1,.3,1);
+}
+@keyframes lbIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+
+.lb-img-wrap {
+  flex: 0 0 auto;
+  max-width: 60vw; max-height: 80vh;
+  border-radius: 3px; overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,.7);
+}
+#lb-img {
+  display: block;
+  max-width: 60vw; max-height: 80vh;
+  object-fit: contain;
+}
+
+.lb-info { flex: 1; min-width: 200px; }
+.lb-eyebrow {
+  font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .7rem; display: flex; align-items: center; gap: .5rem;
+}
+.lb-eyebrow::before { content: '✦'; font-size: .55rem; }
+.lb-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-style: italic; font-weight: 300;
+  color: var(--white); line-height: 1.2; margin-bottom: 1.2rem;
+}
+.lb-divider { height: 1px; background: rgba(255,255,255,.08); margin-bottom: 1.2rem; }
+.lb-row { display: flex; justify-content: space-between; margin-bottom: .6rem; }
+.lb-key { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.25); }
+.lb-val { font-size: .82rem; color: rgba(255,255,255,.6); font-weight: 300; text-align: right; }
+.lb-desc {
+  font-size: .85rem; font-weight: 300;
+  color: rgba(255,255,255,.35); line-height: 1.8;
+  margin-top: 1.2rem;
+}
+.lb-actions { display: flex; gap: .6rem; margin-top: 1.8rem; }
+.lb-btn-like {
+  flex: 1; padding: .7rem;
+  border: 1px solid rgba(255,255,255,.12);
+  background: transparent; color: rgba(255,255,255,.4);
+  border-radius: var(--r); cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+  transition: all .2s;
+}
+.lb-btn-like:hover { border-color: rgba(232,74,74,.4); color: #e84a4a; background: rgba(232,74,74,.08); }
+.lb-btn-share {
+  flex: 1; padding: .7rem;
+  border: 1px solid rgba(201,150,58,.3);
+  background: transparent; color: var(--gold);
+  border-radius: var(--r); cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+  transition: all .2s;
+}
+.lb-btn-share:hover { background: rgba(201,150,58,.1); }
+
+.lb-counter {
+  position: absolute; bottom: 1.5rem; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .9rem; color: rgba(255,255,255,.2);
+  font-style: italic;
+}
+
+/* ══════════════════════════════════════
+   FEATURED STRIP (top of gallery)
+══════════════════════════════════════ */
+.featured-strip {
+  background: var(--night);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  padding: 2rem 0;
+}
+.feat-label {
+  font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.feat-label::before { content: '★'; font-size: .55rem; }
+
+.feat-scroll {
+  display: flex; gap: 10px; overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.feat-scroll::-webkit-scrollbar { display: none; }
+.feat-item {
+  flex-shrink: 0;
+  width: 160px; height: 110px;
+  border-radius: 3px; overflow: hidden;
+  position: relative; cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color .25s;
+}
+.feat-item:hover, .feat-item.active { border-color: var(--gold); }
+.feat-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.feat-item:hover img { transform: scale(1.06); }
+.feat-badge {
+  position: absolute; bottom: .4rem; left: .4rem;
+  background: rgba(8,12,18,.7); border: 1px solid rgba(201,150,58,.3);
+  color: var(--gold); font-size: .55rem; letter-spacing: .08em;
+  text-transform: uppercase; padding: 2px 7px; border-radius: 100px;
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer {
+  background: #6387b9;
+  padding: 5rem 0 2.5rem;
+  border-top: 1px solid rgba(201,150,58,.08);
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: .04em;
+  margin-bottom: .8rem;
+}
+.footer-desc {
+  font-size: .8rem;
+  font-weight: 300;
+  color: white;
+  line-height: 1.8;
+  max-width: 240px;
+}
+.footer-head {
+  font-size: .62rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 1.4rem;
+}
+.footer-link {
+  display: block;
+  color: white;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 300;
+  margin-bottom: .65rem;
+  transition: color .2s;
+}
+.footer-link:hover { color: var(--gold); }
+
+.social-row {
+  display: flex; gap: .7rem; margin-top: 1.5rem;
+}
+.social-btn {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--night);
+  text-decoration: none;
+  font-size: .85rem;
+  transition: border-color .2s, color .2s;
+}
+.social-btn:hover { border-color: rgba(201,150,58,.5); color: var(--gold); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.06);
+  margin-top: 3.5rem;
+  padding-top: 1.8rem;
+  font-size: .72rem;
+  color:var(--night);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.footer-bottom a { color: var(--night); text-decoration: none; }
+.footer-bottom a:hover { color: rgba(255,255,255,.4); }
+
+/* ══════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════ */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+.reveal.vis { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 1100px) { #gallery-masonry { column-count: 3; } }
+@media (max-width: 768px)  { #gallery-masonry { column-count: 2; } .lb-body { flex-direction: column; } .lb-img-wrap, #lb-img { max-width: 90vw; max-height: 45vh; } }
+@media (max-width: 500px)  { #gallery-masonry { column-count: 2; } }
+
+</style>
+</head>
+<body>
+
+<!-- cursor -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="site-nav d-flex align-items-center justify-content-between" id="mainNav">
+  <a class="nav-brand" href="index.html">
+    <img src="logo-constellation.png" alt="" style="width: 70px;">
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#">Qui sommes-nous?</a></li>
+    <li><a href="#">Les groupes de peinture</a></li>
+    <li><a href="constellation_oeuvres.html">Les peintures des enfants</a></li>
+    <li><a href="#">Nouvelles</a></li>
+    <li><a href="#">Nous soutenir</a></li>
+    <li><a href="#">S’impliquer</a></li>
+    <li><a href="#">Cadeaux</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <a href="#don" class="btn-don d-none d-lg-inline-block">Faire un don</a>
+  <button class="nav-toggler" id="navToggler" aria-label="Menu">☰</button>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="#">Qui sommes-nous?</a>
+  <a href="#">Les groupes de peinture</a>
+  <a href="constellation_oeuvres.html">Les peintures des enfants</a>
+  <a href="#">Nouvelles</a>
+  <a href="#">Nous soutenir</a>
+  <a href="#">S’impliquer</a>
+  <a href="#">Cadeaux</a>
+  <a href="#contact">Contact</a>
+  <a href="#don" style="color:var(--gold);">Faire un don →</a>
+</div>
+
+<!-- ══ HERO BANNER ══ -->
+<section class="page-hero">
+  <div class="starfield"><canvas id="stars"></canvas></div>
+  <div class="hero-inner container">
+    <div class="breadcrumb-trail">
+      <a href="index.html">Accueil</a>
+      <span class="sep">›</span>
+      <span class="current">Les Œuvres</span>
+    </div>
+    <p class="page-eyebrow">✦ Galerie mondiale</p>
+    <h1 class="page-title">Les <em>Œuvres</em></h1>
+    <p class="page-sub">Chaque tableau est né d'un atelier Constellation. Chaque pinceau tenu par un enfant qui apprend à voir le monde différemment.</p>
+    <div class="count-badge">
+      <span id="heroCount">248</span> œuvres • 40+ pays • depuis 2004
+    </div>
+    <div class="hero-divider"></div>
+  </div>
+</section>
+
+<!-- ══ FEATURED ══ -->
+<div class="featured-strip">
+  <div class="container">
+    <div class="feat-label">Œuvres à la une</div>
+    <div class="feat-scroll" id="featScroll"></div>
+  </div>
+</div>
+
+<!-- ══ CONTROLS ══ -->
+<div class="controls-bar" id="ctrlBar" style="display:none;">
+  <div class="container">
+    <div class="controls-inner">
+      <!-- Search -->
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input class="search-input" id="searchInput" type="text" placeholder="Rechercher une œuvre…">
+      </div>
+
+      <div class="ctrl-sep"></div>
+
+      <!-- Region filters -->
+      <div class="filter-group" id="regionFilters">
+        <button class="f-pill on" data-filter="all">Tout</button>
+        <button class="f-pill" data-filter="afrique">Afrique</button>
+        <button class="f-pill" data-filter="asie">Asie</button>
+        <button class="f-pill" data-filter="amerique">Amériques</button>
+        <button class="f-pill" data-filter="europe">Europe</button>
+      </div>
+
+      <div class="ctrl-sep"></div>
+
+      <!-- Year -->
+      <div class="filter-group" id="yearFilters">
+        <button class="f-pill on" data-year="all">Toutes années</button>
+        <button class="f-pill" data-year="2024">2024</button>
+        <button class="f-pill" data-year="2023">2023</button>
+        <button class="f-pill" data-year="2022">2022</button>
+      </div>
+
+      <div class="ctrl-sep"></div>
+
+      <!-- Sort -->
+      <select class="sort-sel" id="sortSel">
+        <option value="recent">Plus récentes</option>
+        <option value="alpha">A → Z</option>
+        <option value="liked">Plus aimées</option>
+        <option value="country">Par pays</option>
+      </select>
+
+      <!-- View -->
+      <div class="view-toggle">
+        <button class="v-btn on" id="vMasonry" title="Vue maçonnerie">▦</button>
+        <button class="v-btn" id="vGrid" title="Vue grille">▤</button>
+        <button class="v-btn" id="vList" title="Vue liste">≡</button>
+      </div>
+    </div>
+
+    <!-- Active filters strip -->
+    <div class="active-filters" id="activeFilters"></div>
+  </div>
+</div>
+
+<!-- ══ GALLERY ══ -->
+<section class="gallery-section">
+  <div class="container">
+
+    <div class="results-info">
+      <span>Affichage de <strong id="countShown">0</strong> œuvres</span>
+      <span id="filterStatus" style="color:black;font-size:.65rem;letter-spacing:.08em;"></span>
+    </div>
+
+    <!-- No results -->
+    <div id="no-results">
+      <div class="nr-icon">◎</div>
+      <p>Aucune œuvre ne correspond à votre recherche.</p>
+    </div>
+
+    <!-- Masonry -->
+    <div id="gallery-masonry"></div>
+
+    <!-- Grid -->
+    <div id="gallery-grid"></div>
+
+    <!-- List -->
+    <div id="gallery-list"></div>
+
+    <!-- Load more -->
+    <div class="load-more-wrap" id="loadMoreWrap">
+      <button class="btn-load" id="loadMoreBtn">
+        <span>Charger plus d'œuvres</span> <span>↓</span>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ LIGHTBOX ══ -->
+<div id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-prev" id="lbPrev">←</button>
+  <button class="lb-next" id="lbNext">→</button>
+
+  <div class="lb-body">
+    <div class="lb-img-wrap">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <div class="lb-info">
+      <div class="lb-eyebrow" id="lb-eyebrow">Constellation</div>
+      <div class="lb-title" id="lb-title">Titre de l'œuvre</div>
+      <div class="lb-divider"></div>
+      <div class="lb-row"><span class="lb-key">Artiste</span><span class="lb-val" id="lb-artist">—</span></div>
+      <div class="lb-row"><span class="lb-key">Atelier</span><span class="lb-val" id="lb-atelier">—</span></div>
+      <div class="lb-row"><span class="lb-key">Pays</span><span class="lb-val" id="lb-country">—</span></div>
+      <div class="lb-row"><span class="lb-key">Année</span><span class="lb-val" id="lb-year">—</span></div>
+      <div class="lb-row"><span class="lb-key">Technique</span><span class="lb-val" id="lb-technique">—</span></div>
+      <div class="lb-desc" id="lb-desc"></div>
+      <div class="lb-actions">
+        <button class="lb-btn-like" id="lbLike">♡ J'aime</button>
+        <button class="lb-btn-share">↗ Partager</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lb-counter" id="lbCounter">1 / 24</div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer id="contact">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand"><img src="logo-constellation.png" alt="" style="width: 90px;"></div>
+        <p class="footer-desc">Association à but non lucratif, active depuis plus de 20 ans dans 40+ pays. Reconnue d'utilité publique.</p>
+        <div class="social-row">
+          <a href="#" class="social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="social-btn" aria-label="Instagram">&#x25A1;</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2 offset-lg-1">
+        <div class="footer-head">Association</div>
+        <a href="#" class="footer-link">Notre mission</a>
+        <a href="#" class="footer-link">L'équipe</a>
+        <a href="#" class="footer-link">Rapports annuels</a>
+        <a href="#" class="footer-link">Presse</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-head">Programmes</div>
+        <a href="#" class="footer-link">Ateliers peinture</a>
+        <a href="#" class="footer-link">Formation artistes</a>
+        <a href="#" class="footer-link">Expositions</a>
+        <a href="#" class="footer-link">La galerie</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-head">Agir</div>
+        <a href="#" class="footer-link">Faire un don</a>
+        <a href="#" class="footer-link">Devenir bénévole</a>
+        <a href="#" class="footer-link">Partenariats</a>
+        <a href="#" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Constellation. Tous droits réservés.</span>
+      <span><a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ───────────────────────────────────────
+   DATA
+─────────────────────────────────────── */
+const ARTWORKS = [
+  // AFRIQUE
+  { id:1, img:'https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=600&q=75', title:'Lumières de Cotonou', artist:'Kofi M., 11 ans', atelier:'Atelier de Cotonou', country:'Bénin', region:'afrique', year:'2024', technique:'Acrylique sur toile', desc:"Une explosion de couleurs chaudes qui capture l'énergie du marché central de Cotonou au coucher du soleil.", likes:34 },
+  { id:2, img:'https://images.unsplash.com/photo-1580136579312-94651dfd596d?w=600&q=75', title:'L\'Arbre de Vie', artist:'Awa S., 9 ans', atelier:'Atelier de Dakar', country:'Sénégal', region:'afrique', year:'2023', technique:'Gouache', desc:"Un baobab aux racines profondes, symbole de résilience pour cette jeune artiste sénégalaise.", likes:51 },
+  { id:3, img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=75', title:'Savane au Crépuscule', artist:'Amara N., 13 ans', atelier:'Atelier de Nairobi', country:'Kenya', region:'afrique', year:'2024', technique:'Aquarelle', desc:"Les couleurs ocre de la savane kenyane s'embrasent sous le pinceau de ce jeune artiste.", likes:29 },
+  { id:4, img:'https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=600&q=75', title:'Mère et Enfant', artist:'Fatou D., 10 ans', atelier:'Atelier de Bamako', country:'Mali', region:'afrique', year:'2023', technique:'Pastel', desc:"Une composition douce et lumineuse sur le lien maternel.", likes:62 },
+  { id:5, img:'https://images.unsplash.com/photo-1493514789931-586cb221d7a7?w=600&q=75', title:'Marché au Soleil', artist:'Kwame A., 12 ans', atelier:'Atelier d\'Accra', country:'Ghana', region:'afrique', year:'2022', technique:'Acrylique', desc:"La vie effervescente du marché ghanaen capturée avec une énergie débordante.", likes:18 },
+  { id:6, img:'https://images.unsplash.com/photo-1586096434756-8a49e1d282ef?w=600&q=75', title:'Pirogue au Lac', artist:'Emeka O., 14 ans', atelier:'Atelier de Lagos', country:'Nigeria', region:'afrique', year:'2024', technique:'Huile sur papier', desc:"Le reflet de la pirogue sur les eaux calmes du lac Victoria.", likes:41 },
+
+  // ASIE
+  { id:7, img:'https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=600&q=75', title:'Rêves de Mumbai', artist:'Priya R., 10 ans', atelier:'Atelier de Mumbai', country:'Inde', region:'asie', year:'2024', technique:'Aquarelle', desc:"Une vision onirique de la métropole indienne vue depuis les toits de Dharavi.", likes:47 },
+  { id:8, img:'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=75', title:'Temple Silencieux', artist:'Sokha P., 11 ans', atelier:'Atelier de Phnom Penh', country:'Cambodge', region:'asie', year:'2024', technique:'Encre et lavis', desc:"La sérénité d'Angkor Vat racontée par un enfant dont la famille vit à quelques kilomètres du site.", likes:38 },
+  { id:9, img:'https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=600&q=75', title:'Rizières au Matin', artist:'Linh N., 8 ans', atelier:'Atelier de Hanoi', country:'Vietnam', region:'asie', year:'2023', technique:'Acrylique', desc:"Les terrasses de rizières en cascade, peintes d'après les souvenirs de vacances chez les grands-parents.", likes:55 },
+  { id:10, img:'https://images.unsplash.com/photo-1526080652727-5b77f74eacd2?w=600&q=75', title:'Bateaux de Pêche', artist:'Nay M., 12 ans', atelier:'Atelier de Yangon', country:'Myanmar', region:'asie', year:'2022', technique:'Gouache', desc:"La flotte colorée de pêcheurs de l'Irrawaddy au petit matin.", likes:22 },
+  { id:11, img:'https://images.unsplash.com/photo-1549880338-65ddcdfd017b?w=600&q=75', title:'Montagne Sacrée', artist:'Pema T., 13 ans', atelier:'Atelier de Katmandou', country:'Népal', region:'asie', year:'2024', technique:'Pastel gras', desc:"L'Himalaya vu à travers les yeux d'un enfant qui n'a jamais quitté la vallée.", likes:66 },
+
+  // AMÉRIQUES
+  { id:12, img:'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=600&q=75', title:'Carnaval de Salvador', artist:'Luiz F., 9 ans', atelier:'Atelier de Salvador', country:'Brésil', region:'amerique', year:'2023', technique:'Acrylique', desc:"La fête explosive du carnaval bahianais dans toute sa splendeur colorée.", likes:73 },
+  { id:13, img:'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=600&q=75', title:'Machu Picchu Imaginaire', artist:'Rosa Q., 11 ans', atelier:'Atelier de Lima', country:'Pérou', region:'amerique', year:'2024', technique:'Aquarelle', desc:"Une interprétation fantaisiste du site inca par une petite Limeña qui rêve de voyage.", likes:44 },
+  { id:14, img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=75', title:'Volcan en Fleurs', artist:'Maria G., 10 ans', atelier:'Atelier de Guatemala City', country:'Guatemala', region:'amerique', year:'2023', technique:'Pastel', desc:"Le volcan Fuego entouré d'hibiscus rouges, symbole d'espoir malgré les catastrophes.", likes:31 },
+  { id:15, img:'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=75', title:'Condors en Vol', artist:'Diego P., 14 ans', atelier:'Atelier de Bogotá', country:'Colombie', region:'amerique', year:'2022', technique:'Encre de Chine', desc:"Deux condors en plein vol au-dessus des Andes, majestueux et libres.", likes:28 },
+
+  // EUROPE
+  { id:16, img:'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=75', title:'Paris vu d\'en Haut', artist:'Yasmine B., 12 ans', atelier:'Atelier de Paris', country:'France', region:'europe', year:'2024', technique:'Acrylique', desc:"La ville lumière peinte avec une perspective d'enfant depuis le Sacré-Cœur.", likes:58 },
+  { id:17, img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=75', title:'Mer Égée Bleue', artist:'Stavros K., 9 ans', atelier:'Atelier d\'Athènes', country:'Grèce', region:'europe', year:'2023', technique:'Gouache', desc:"La mer infinie d'un bleu impossible, telle qu'un enfant d'Athènes la rêve.", likes:39 },
+  { id:18, img:'https://images.unsplash.com/photo-1534430480872-3498386e7856?w=600&q=75', title:'Fado de Lisbonne', artist:'Maria J., 11 ans', atelier:'Atelier de Lisbonne', country:'Portugal', region:'europe', year:'2024', technique:'Aquarelle', desc:"Les émotions du fado transposées en formes et couleurs par une jeune Lisboète.", likes:45 },
+  { id:19, img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75', title:'Tulipes de Bucarest', artist:'Elena M., 10 ans', atelier:'Atelier de Bucarest', country:'Roumanie', region:'europe', year:'2022', technique:'Acrylique', desc:"Un jardin de tulipes imaginaire, coloré et joyeux comme un conte de fées.", likes:19 },
+  { id:20, img:'https://images.unsplash.com/photo-1519817914152-22d216bb9170?w=600&q=75', title:'Bruxelles sous la Pluie', artist:'Théo V., 13 ans', atelier:'Atelier de Bruxelles', country:'Belgique', region:'europe', year:'2023', technique:'Encre et lavis', desc:"Le reflet des pavés mouillés de Bruxelles, poétique et mélancolique.", likes:33 },
+
+  // More to fill up
+  { id:21, img:'https://images.unsplash.com/photo-1504173010664-32509aeebb62?w=600&q=75', title:'Dunes de Sable', artist:'Hassan M., 11 ans', atelier:'Atelier de Casablanca', country:'Maroc', region:'afrique', year:'2024', technique:'Acrylique', desc:"L'immensité du Sahara en une composition saisissante.", likes:26 },
+  { id:22, img:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600&q=75', title:'Lagune Tropicale', artist:'Ana M., 9 ans', atelier:'Atelier de Manille', country:'Philippines', region:'asie', year:'2023', technique:'Aquarelle', desc:"Les eaux turquoise de l'archipel philippin baignées de soleil.", likes:49 },
+  { id:23, img:'https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=75', title:'Forêt Amazonienne', artist:'Tupã K., 12 ans', atelier:'Atelier de Manaus', country:'Brésil', region:'amerique', year:'2024', technique:'Acrylique', desc:"La forêt dense et vivante vue depuis les yeux d'un enfant qui y habite.", likes:60 },
+  { id:24, img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=75', title:'Île Flottante', artist:'Inti H., 10 ans', atelier:'Atelier de Puno', country:'Pérou', region:'amerique', year:'2023', technique:'Gouache', desc:"Les îles de roseaux du lac Titicaca où vit la famille de cette artiste.", likes:37 },
+];
+
+/* ───────────────────────────────────────
+   STATE
+─────────────────────────────────────── */
+let currentRegion = 'all';
+let currentYear   = 'all';
+let currentSearch = '';
+let currentSort   = 'recent';
+let currentView   = 'masonry';
+let lbIndex       = 0;
+let filtered      = [...ARTWORKS];
+let BATCH         = 12;
+let shown         = 0;
+
+/* ───────────────────────────────────────
+   CURSOR
+─────────────────────────────────────── */
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let rx = 0, ry = 0, cx = 0, cy = 0;
+
+document.addEventListener('mousemove', e => {
+  cx = e.clientX; cy = e.clientY;
+  cur.style.left = cx + 'px';
+  cur.style.top  = cy + 'px';
+});
+function animateRing() {
+  rx += (cx - rx) * .12;
+  ry += (cy - ry) * .12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+/* ─── Navbar scroll ─── */
+document.addEventListener('DOMContentLoaded', function() {
+  const navToggler = document.getElementById('navToggler');
+  const navMobile = document.getElementById('navMobile');
+  const siteNav = document.getElementById('mainNav');
+  
+  // Toggle menu mobile
+  navToggler.addEventListener('click', function() {
+    this.classList.toggle('active');
+    navMobile.classList.toggle('open');
+    document.body.style.overflow = navMobile.classList.contains('open') ? 'hidden' : '';
+  });
+  
+  // Fermer le menu au clic sur un lien
+  navMobile.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navToggler.classList.remove('active');
+      navMobile.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+  
+  // Effet scroll (navbar rétrécie)
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    
+    if (currentScroll > 50) {
+      siteNav.classList.add('scrolled');
+    } else {
+      siteNav.classList.remove('scrolled');
+    }
+    
+    lastScroll = currentScroll;
+  });
+  
+  // Active link selon la section
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      if (pageYOffset >= sectionTop - 200) {
+        current = section.getAttribute('id');
+      }
+    });
+    
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+});
+
+/* ───────────────────────────────────────
+   STARFIELD
+─────────────────────────────────────── */
+(function() {
+  const canvas = document.getElementById('stars');
+  const hero   = canvas.parentElement.parentElement;
+  const ctx    = canvas.getContext('2d');
+  let stars    = [];
+
+  function resize() {
+    canvas.width  = hero.offsetWidth;
+    canvas.height = hero.offsetHeight;
+    stars = Array.from({length: 120}, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.2 + .3,
+      a: Math.random(),
+      sp: Math.random() * .008 + .003
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      s.a += s.sp;
+      const alpha = (.3 + .4 * Math.abs(Math.sin(s.a)));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(201,150,58,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  draw();
+})();
+
+/* ───────────────────────────────────────
+   FEATURED STRIP
+─────────────────────────────────────── */
+(function() {
+  const feat = ARTWORKS.slice(0, 8);
+  const wrap = document.getElementById('featScroll');
+  feat.forEach((a, i) => {
+    const div = document.createElement('div');
+    div.className = 'feat-item';
+    div.innerHTML = `<img src="${a.img}" alt="${a.title}" loading="lazy"><div class="feat-badge">${a.country}</div>`;
+    div.addEventListener('click', () => openLightbox(filtered.indexOf(a) >= 0 ? filtered.indexOf(a) : 0));
+    wrap.appendChild(div);
+  });
+})();
+
+/* ───────────────────────────────────────
+   FILTER / SORT / SEARCH
+─────────────────────────────────────── */
+function applyFilters() {
+  filtered = ARTWORKS.filter(a => {
+    const matchR = currentRegion === 'all' || a.region === currentRegion;
+    const matchY = currentYear   === 'all' || a.year   === currentYear;
+    const q = currentSearch.toLowerCase();
+    const matchS = !q || a.title.toLowerCase().includes(q) || a.country.toLowerCase().includes(q) || a.artist.toLowerCase().includes(q);
+    return matchR && matchY && matchS;
+  });
+
+  // Sort
+  if (currentSort === 'alpha')   filtered.sort((a,b) => a.title.localeCompare(b.title));
+  if (currentSort === 'liked')   filtered.sort((a,b) => b.likes - a.likes);
+  if (currentSort === 'country') filtered.sort((a,b) => a.country.localeCompare(b.country));
+  if (currentSort === 'recent')  filtered.sort((a,b) => b.year - a.year || b.id - a.id);
+
+  shown = 0;
+  renderGallery();
+  updateActiveFilters();
+}
+
+function renderGallery() {
+  const masonry = document.getElementById('gallery-masonry');
+  const grid    = document.getElementById('gallery-grid');
+  const list    = document.getElementById('gallery-list');
+  const noRes   = document.getElementById('no-results');
+  const lmw     = document.getElementById('loadMoreWrap');
+
+  masonry.innerHTML = '';
+  grid.innerHTML    = '';
+  list.innerHTML    = '';
+
+  if (filtered.length === 0) {
+    noRes.classList.add('show');
+    lmw.style.display = 'none';
+    document.getElementById('countShown').textContent = '0';
+    return;
+  }
+  noRes.classList.remove('show');
+
+  const toShow = filtered.slice(0, BATCH);
+  shown = toShow.length;
+  document.getElementById('countShown').textContent = shown;
+  document.getElementById('filterStatus').textContent =
+    filtered.length > shown ? `(${filtered.length} au total)` : '';
+  lmw.style.display = filtered.length > shown ? 'block' : 'none';
+
+  toShow.forEach((a, i) => {
+    // Masonry card
+    const mc = document.createElement('div');
+    mc.className = 'art-card';
+    mc.innerHTML = `
+      <img src="${a.img}" alt="${a.title}" loading="lazy">
+      <div class="art-overlay">
+        <div class="art-country">${a.country}</div>
+        <div class="art-title">${a.title}</div>
+        <div class="art-meta">${a.artist} · ${a.year}</div>
+      </div>
+      <div class="art-like ${a.liked ? 'liked' : ''}" data-id="${a.id}">♡</div>
+      <div class="art-zoom">⊕</div>`;
+    mc.addEventListener('click', e => {
+      if (e.target.classList.contains('art-like')) { toggleLike(a, e.target); return; }
+      openLightbox(i);
+    });
+    mc.addEventListener('mouseenter', () => document.body.classList.add('hovering-card'));
+    mc.addEventListener('mouseleave', () => document.body.classList.remove('hovering-card'));
+    masonry.appendChild(mc);
+
+    // Grid card
+    const gc = document.createElement('div');
+    gc.className = 'grid-card';
+    gc.innerHTML = `
+      <img src="${a.img}" alt="${a.title}" loading="lazy">
+      <div class="grid-body">
+        <div class="grid-title">${a.title}</div>
+        <div class="grid-meta">${a.artist} · ${a.year}</div>
+        <div class="grid-tag">${a.country}</div>
+      </div>`;
+    gc.addEventListener('click', () => openLightbox(i));
+    grid.appendChild(gc);
+
+    // List card
+    const lc = document.createElement('div');
+    lc.className = 'list-card';
+    lc.innerHTML = `
+      <img class="list-thumb" src="${a.img}" alt="">
+      <div>
+        <div class="list-title">${a.title} <span class="list-tag">${a.country}</span></div>
+        <div class="list-meta">${a.artist} · ${a.technique} · ${a.year}</div>
+      </div>
+      <span class="ms-auto">→</span>`;
+    lc.addEventListener('click', () => openLightbox(i));
+    list.appendChild(lc);
+  });
+
+  // Apply view
+  applyView();
+}
+
+function loadMore() {
+  const btn = document.getElementById('loadMoreBtn');
+  btn.classList.add('loading');
+  btn.querySelector('span').textContent = 'Chargement…';
+
+  setTimeout(() => {
+    const masonry = document.getElementById('gallery-masonry');
+    const grid    = document.getElementById('gallery-grid');
+    const list    = document.getElementById('gallery-list');
+
+    const next = filtered.slice(shown, shown + BATCH);
+    next.forEach((a, ri) => {
+      const i = shown + ri;
+
+      const mc = document.createElement('div');
+      mc.className = 'art-card';
+      mc.innerHTML = `
+        <img src="${a.img}" alt="${a.title}" loading="lazy">
+        <div class="art-overlay">
+          <div class="art-country">${a.country}</div>
+          <div class="art-title">${a.title}</div>
+          <div class="art-meta">${a.artist} · ${a.year}</div>
+        </div>
+        <div class="art-like" data-id="${a.id}">♡</div>
+        <div class="art-zoom">⊕</div>`;
+      mc.addEventListener('click', e => {
+        if (e.target.classList.contains('art-like')) { toggleLike(a, e.target); return; }
+        openLightbox(i);
+      });
+      mc.addEventListener('mouseenter', () => document.body.classList.add('hovering-card'));
+      mc.addEventListener('mouseleave', () => document.body.classList.remove('hovering-card'));
+      masonry.appendChild(mc);
+
+      const gc = document.createElement('div');
+      gc.className = 'grid-card';
+      gc.innerHTML = `<img src="${a.img}" alt="" loading="lazy"><div class="grid-body"><div class="grid-title">${a.title}</div><div class="grid-meta">${a.artist} · ${a.year}</div><div class="grid-tag">${a.country}</div></div>`;
+      gc.addEventListener('click', () => openLightbox(i));
+      grid.appendChild(gc);
+
+      const lc = document.createElement('div');
+      lc.className = 'list-card';
+      lc.innerHTML = `<img class="list-thumb" src="${a.img}" alt=""><div><div class="list-title">${a.title} <span class="list-tag">${a.country}</span></div><div class="list-meta">${a.artist} · ${a.technique} · ${a.year}</div></div><span class="ms-auto">→</span>`;
+      lc.addEventListener('click', () => openLightbox(i));
+      list.appendChild(lc);
+    });
+
+    shown += next.length;
+    document.getElementById('countShown').textContent = shown;
+    document.getElementById('loadMoreWrap').style.display = filtered.length > shown ? 'block' : 'none';
+    btn.classList.remove('loading');
+    btn.querySelector('span').textContent = 'Charger plus d\'œuvres';
+    applyView();
+  }, 600);
+}
+
+/* ───────────────────────────────────────
+   VIEW TOGGLE
+─────────────────────────────────────── */
+function applyView() {
+  const masonry = document.getElementById('gallery-masonry');
+  const grid    = document.getElementById('gallery-grid');
+  const list    = document.getElementById('gallery-list');
+
+  masonry.classList.toggle('hidden', currentView !== 'masonry');
+  grid.classList.toggle('show',     currentView === 'grid');
+  list.classList.toggle('show',     currentView === 'list');
+}
+
+document.getElementById('vMasonry').addEventListener('click', () => {
+  currentView = 'masonry';
+  setViewBtn('vMasonry');
+  applyView();
+});
+document.getElementById('vGrid').addEventListener('click', () => {
+  currentView = 'grid';
+  setViewBtn('vGrid');
+  applyView();
+});
+document.getElementById('vList').addEventListener('click', () => {
+  currentView = 'list';
+  setViewBtn('vList');
+  applyView();
+});
+
+function setViewBtn(id) {
+  ['vMasonry','vGrid','vList'].forEach(v => document.getElementById(v).classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+/* ───────────────────────────────────────
+   FILTER PILLS
+─────────────────────────────────────── */
+document.querySelectorAll('#regionFilters .f-pill').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('#regionFilters .f-pill').forEach(b => b.classList.remove('on'));
+    this.classList.add('on');
+    currentRegion = this.dataset.filter;
+    applyFilters();
+  });
+});
+
+document.querySelectorAll('#yearFilters .f-pill').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('#yearFilters .f-pill').forEach(b => b.classList.remove('on'));
+    this.classList.add('on');
+    currentYear = this.dataset.year;
+    applyFilters();
+  });
+});
+
+document.getElementById('sortSel').addEventListener('change', function() {
+  currentSort = this.value;
+  applyFilters();
+});
+
+let searchTimeout;
+document.getElementById('searchInput').addEventListener('input', function() {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => { currentSearch = this.value; applyFilters(); }, 280);
+});
+
+document.getElementById('loadMoreBtn').addEventListener('click', loadMore);
+
+/* ───────────────────────────────────────
+   ACTIVE FILTERS DISPLAY
+─────────────────────────────────────── */
+function updateActiveFilters() {
+  const wrap = document.getElementById('activeFilters');
+  wrap.innerHTML = '';
+  const tags = [];
+  if (currentRegion !== 'all') tags.push({ label: currentRegion, clear: () => { currentRegion = 'all'; document.querySelector('#regionFilters .f-pill[data-filter="all"]').click(); } });
+  if (currentYear   !== 'all') tags.push({ label: currentYear,   clear: () => { currentYear = 'all';   document.querySelector('#yearFilters .f-pill[data-year="all"]').click(); } });
+  if (currentSearch)           tags.push({ label: `"${currentSearch}"`, clear: () => { currentSearch = ''; document.getElementById('searchInput').value = ''; applyFilters(); } });
+
+  if (tags.length > 0) {
+    wrap.classList.add('show');
+    const lbl = document.createElement('span');
+    lbl.className = 'af-label'; lbl.textContent = 'Filtres :';
+    wrap.appendChild(lbl);
+    tags.forEach(t => {
+      const tag = document.createElement('span');
+      tag.className = 'af-tag';
+      tag.innerHTML = `${t.label} <span class="x">✕</span>`;
+      tag.addEventListener('click', t.clear);
+      wrap.appendChild(tag);
+    });
+    const clear = document.createElement('span');
+    clear.className = 'af-clear'; clear.textContent = 'Tout effacer';
+    clear.addEventListener('click', () => {
+      currentRegion = 'all'; currentYear = 'all'; currentSearch = '';
+      document.getElementById('searchInput').value = '';
+      document.querySelector('#regionFilters .f-pill[data-filter="all"]').classList.add('on');
+      document.querySelectorAll('#regionFilters .f-pill:not([data-filter="all"])').forEach(b => b.classList.remove('on'));
+      document.querySelector('#yearFilters .f-pill[data-year="all"]').classList.add('on');
+      document.querySelectorAll('#yearFilters .f-pill:not([data-year="all"])').forEach(b => b.classList.remove('on'));
+      applyFilters();
+    });
+    wrap.appendChild(clear);
+  } else {
+    wrap.classList.remove('show');
+  }
+}
+
+/* ───────────────────────────────────────
+   LIKE
+─────────────────────────────────────── */
+function toggleLike(artwork, btn) {
+  artwork.liked = !artwork.liked;
+  artwork.likes += artwork.liked ? 1 : -1;
+  btn.classList.toggle('liked', artwork.liked);
+  btn.textContent = artwork.liked ? '♥' : '♡';
+}
+
+/* ───────────────────────────────────────
+   LIGHTBOX
+─────────────────────────────────────── */
+function openLightbox(index) {
+  lbIndex = index;
+  renderLightbox();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderLightbox() {
+  const a = filtered[lbIndex];
+  if (!a) return;
+  document.getElementById('lb-img').src         = a.img.replace('w=600', 'w=900');
+  document.getElementById('lb-img').alt         = a.title;
+  document.getElementById('lb-eyebrow').textContent = `Constellation · ${a.region.charAt(0).toUpperCase() + a.region.slice(1)}`;
+  document.getElementById('lb-title').textContent   = a.title;
+  document.getElementById('lb-artist').textContent  = a.artist;
+  document.getElementById('lb-atelier').textContent = a.atelier;
+  document.getElementById('lb-country').textContent = a.country;
+  document.getElementById('lb-year').textContent    = a.year;
+  document.getElementById('lb-technique').textContent = a.technique;
+  document.getElementById('lb-desc').textContent    = a.desc;
+  document.getElementById('lbCounter').textContent  = `${lbIndex + 1} / ${filtered.length}`;
+  const likeBtn = document.getElementById('lbLike');
+  likeBtn.textContent = a.liked ? '♥ Aimé' : '♡ J\'aime';
+  likeBtn.onclick = () => {
+    toggleLike(a, likeBtn);
+    likeBtn.textContent = a.liked ? '♥ Aimé' : '♡ J\'aime';
+  };
+}
+
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbPrev').addEventListener('click', () => { lbIndex = (lbIndex - 1 + filtered.length) % filtered.length; renderLightbox(); });
+document.getElementById('lbNext').addEventListener('click', () => { lbIndex = (lbIndex + 1) % filtered.length; renderLightbox(); });
+
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+});
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft')  { lbIndex = (lbIndex - 1 + filtered.length) % filtered.length; renderLightbox(); }
+  if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % filtered.length; renderLightbox(); }
+});
+
+// touch swipe on lightbox
+let lbTX = 0;
+document.getElementById('lightbox').addEventListener('touchstart', e => { lbTX = e.touches[0].clientX; }, { passive: true });
+document.getElementById('lightbox').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - lbTX;
+  if (Math.abs(dx) > 50) { lbIndex = (lbIndex + (dx < 0 ? 1 : -1) + filtered.length) % filtered.length; renderLightbox(); }
+});
+
+/* ───────────────────────────────────────
+   SCROLL REVEAL
+─────────────────────────────────────── */
+const reveals = document.querySelectorAll('.reveal');
+new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); } });
+}, { threshold: .1 }).observe = function(el) {
+  IntersectionObserver.prototype.observe.call(this, el);
+};
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); } });
+}, { threshold: .1 });
+reveals.forEach(r => io.observe(r));
+
+/* ───────────────────────────────────────
+   INIT
+─────────────────────────────────────── */
+applyFilters();
+
+</script>
+</body>
+</html>

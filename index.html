@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constellation — L'art pour grandir ensemble</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   VARIABLES & BASE
+═══════════════════════════════════════════════ */
+:root {
+  --night:   #080c12;
+  --ink:     #121929;
+  --gold:    #f18d37;
+  --gold-lt: #f18d37;
+  --cream:   #f7f3ec;
+  --mist:    #d8cfc2;
+  --ruby:    #8b2e20;
+  --white:   #ffffff;
+  --r: 2px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════
+   CURSOR STAR
+═══════════════════════════════════════════════ */
+#cursor-star {
+  position: fixed;
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform .15s ease, opacity .3s;
+  opacity: 0;
+  box-shadow: 0 0 12px 4px rgba(201,150,58,.35);
+}
+
+/* ═══════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════ */
+/* ============================================
+   VARIABLES & BASE
+   ============================================ */
+:root {
+  --nav-bg: #ffffff;
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.95);
+  --nav-text: #2c3e50;
+  --nav-text-hover: #e67e22;
+  --gold-hover: #c49464;
+  --mobile-bg: #1a1a2e;
+  --mobile-text: #ffffff;
+  --shadow-nav: 0 2px 20px rgba(0, 0, 0, 0.08);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --nav-height: 80px;
+}
+
+/* ============================================
+   NAVIGATION PRINCIPALE
+   ============================================ */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  padding: 0 2rem;
+  box-shadow: var(--shadow-nav);
+  z-index: 1000;
+  transition: var(--transition-smooth);
+}
+
+.site-nav.scrolled {
+  background: var(--nav-bg-scrolled);
+  backdrop-filter: blur(10px);
+  height: 70px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ============================================
+   LOGO / BRAND
+   ============================================ */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.nav-brand:hover {
+  transform: scale(1.05);
+}
+
+.nav-brand img {
+  width: 70px;
+  height: auto;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  transition: var(--transition-smooth);
+}
+.site-nav li{
+  color: white;
+}
+.site-nav.scrolled .nav-brand img {
+  width: 55px;
+}
+
+
+
+/* ============================================
+   LIENS DE NAVIGATION (DESKTOP)
+   ============================================ */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.site-nav.scrolled .nav-links a {
+  color: var(--nav-text);
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: white;
+  letter-spacing: 0.02em;
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+/* Effet de soulignement animé */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: var(--transition-smooth);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.nav-links a:hover {
+  color: var(--nav-text-hover);
+  background: rgba(212, 165, 116, 0.08);
+}
+
+.nav-links a:hover::after {
+  width: 60%;
+}
+
+/* Lien actif */
+.nav-links a.active {
+  color: var(--gold);
+  background: rgba(212, 165, 116, 0.12);
+}
+
+.nav-links a.active::after {
+  width: 60%;
+}
+
+/* ============================================
+   BOUTON DON (DESKTOP)
+   ============================================ */
+.btn-don {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #f18d37;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 50px;
+  border: 2px solid var(--gold);
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+  white-space: nowrap;
+}
+
+.btn-don:hover {
+  background: transparent;
+  color: var(--gold) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(212, 165, 116, 0.4);
+}
+
+.btn-don::after {
+  content: '→';
+  transition: transform 0.3s ease;
+}
+
+.btn-don:hover::after {
+  transform: translateX(4px);
+}
+
+/* ============================================
+   BOUTON TOGGLE (MOBILE)
+   ============================================ */
+.nav-toggler {
+  display: none;
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  color: var(--gold);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-toggler:hover {
+  background: var(--gold);
+  color: white;
+  transform: rotate(90deg);
+}
+
+.nav-toggler.active {
+  background: var(--gold);
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* ============================================
+   MENU MOBILE
+   ============================================ */
+.nav-mobile {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--mobile-bg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 999;
+  overflow-y: auto;
+}
+
+.nav-mobile.open {
+  transform: translateX(0);
+}
+
+.nav-mobile a {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  color: var(--mobile-text);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 12px;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-mobile a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+  border-radius: 0 4px 4px 0;
+}
+
+.nav-mobile a:hover {
+  background: rgba(212, 165, 116, 0.15);
+  padding-left: 2rem;
+  color: var(--gold);
+}
+
+.nav-mobile a:hover::before {
+  transform: scaleY(1);
+}
+
+/* Bouton spécial don mobile */
+.nav-mobile a[href="#don"] {
+  margin-top: 1rem;
+  background: var(--gold);
+  color: white !important;
+  font-weight: 600;
+  justify-content: center;
+  border: 2px solid var(--gold);
+}
+
+.nav-mobile a[href="#don"]:hover {
+  background: transparent;
+  color: var(--gold) !important;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1199.98px) {
+  .nav-links,
+  .btn-don {
+    display: none !important;
+  }
+  
+  .nav-toggler {
+    display: flex;
+  }
+  
+  .site-nav {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  :root {
+    --nav-height: 70px;
+  }
+  
+  .nav-brand img {
+    width: 55px;
+  }
+  
+  .nav-mobile {
+    padding: 1.5rem;
+  }
+  
+  .nav-mobile a {
+    font-size: 1rem;
+    padding: 0.875rem 1.25rem;
+  }
+}
+
+/* ============================================
+   ANIMATIONS ENTRÉE
+   ============================================ */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-nav {
+  animation: fadeInDown 0.6s ease-out;
+}
+
+.nav-mobile a {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.nav-mobile.open a {
+  animation: slideInRight 0.4s ease forwards;
+}
+
+.nav-mobile.open a:nth-child(1) { animation-delay: 0.05s; }
+.nav-mobile.open a:nth-child(2) { animation-delay: 0.1s; }
+.nav-mobile.open a:nth-child(3) { animation-delay: 0.15s; }
+.nav-mobile.open a:nth-child(4) { animation-delay: 0.2s; }
+.nav-mobile.open a:nth-child(5) { animation-delay: 0.25s; }
+.nav-mobile.open a:nth-child(6) { animation-delay: 0.3s; }
+.nav-mobile.open a:nth-child(7) { animation-delay: 0.35s; }
+.nav-mobile.open a:nth-child(8) { animation-delay: 0.4s; }
+.nav-mobile.open a:nth-child(9) { animation-delay: 0.45s; }
+.nav-mobile.open a:nth-child(10) { animation-delay: 0.5s; }
+
+@keyframes slideInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Overlay sombre quand menu mobile ouvert */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+  z-index: 998;
+}
+
+.nav-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* ═══════════════════════════════════════════════
+   HERO SLIDER
+═══════════════════════════════════════════════ */
+.hero-slider {
+  position: relative;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.slide.active { opacity: 1; }
+
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.08);
+  transition: transform 7s ease-out;
+  filter: brightness(.45);
+}
+.slide.active .slide-bg { transform: scale(1); }
+
+/* Grain overlay */
+.slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: .5;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.slide-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(8,12,18,.7) 100%);
+  z-index: 2;
+}
+
+.slide-content {
+  position: absolute;
+  bottom: 12%;
+  left: 5%; right: 0;
+  z-index: 3;
+  padding: 0 5vw;
+  max-width: 860px;
+}
+
+.slide-eyebrow {
+  font-size: .7rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .8s .2s, transform .8s .2s;
+}
+.slide.active .slide-eyebrow { opacity: 1; transform: translateY(0); }
+
+.slide-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 6.5vw, 6rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .9s .35s, transform .9s .35s;
+}
+.slide-title em { color: var(--gold); font-style: italic; }
+.slide.active .slide-title { opacity: 1; transform: translateY(0); }
+
+.slide-text {
+  font-size: 1rem;
+  font-weight: 300;
+  color: rgba(255,255,255,.6);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .9s .5s, transform .9s .5s;
+}
+.slide.active .slide-text { opacity: 1; transform: translateY(0); }
+
+.slide-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  background: #f18d37;
+  color: white;
+  text-decoration: none;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .9rem 2.2rem;
+  border-radius: var(--r);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .8s .65s, transform .8s .65s, background .2s;
+}
+.slide.active .slide-cta { opacity: 1; transform: translateY(0); }
+.slide-cta:hover { background: var(--gold-lt); color: var(--night); }
+.slide-cta .arrow { transition: transform .2s; }
+.slide-cta:hover .arrow { transform: translateX(4px); }
+
+/* Slide counter */
+.slide-counter {
+  position: absolute;
+  bottom: 2.2rem;
+  right: 4rem;
+  z-index: 4;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: rgba(255,255,255,.35);
+  display: flex;
+  align-items: baseline;
+  gap: .3rem;
+}
+.slide-counter .current { color: var(--gold); font-size: 1.5rem; font-style: italic; }
+
+/* Progress bar */
+.slide-progress {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px;
+  background: var(--gold);
+  width: 0%;
+  z-index: 5;
+  transition: width linear;
+}
+
+/* Nav arrows */
+.slider-arrow {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  z-index: 4;
+  width: 52px; height: 52px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.7);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background .2s, border-color .2s, transform .2s;
+  opacity: 0;
+  transition: opacity .3s, background .2s;
+}
+.hero-slider:hover .slider-arrow { opacity: 1; }
+.slider-arrow:hover { background: var(--gold); border-color: var(--gold); color: var(--night); }
+.slider-prev { left: 2rem; }
+.slider-next { right: 2rem; }
+
+/* Dot indicators */
+.slider-dots {
+  position: absolute;
+  bottom: 2.2rem;
+  left: 5vw;
+  z-index: 4;
+  display: flex; gap: .5rem; align-items: center;
+}
+.slider-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+.slider-dot.active {
+  background: var(--gold);
+  transform: scale(1.5);
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION: MISSION INTRO
+═══════════════════════════════════════════════ */
+.mission-intro {
+  background: var(--cream);
+  padding: 7rem 0 6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Constellation dot grid background */
+.mission-intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 15%, rgba(201,150,58,.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 18% 65%, rgba(255,255,255,.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 30%, rgba(201,150,58,.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 80%, rgba(255,255,255,.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 72% 20%, rgba(201,150,58,.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 85% 55%, rgba(255,255,255,.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 85%, rgba(201,150,58,.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 50%, rgba(255,255,255,.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: .7rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #f18d37;
+  font-weight: 500;
+  margin-bottom: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px; height: 1px;
+  background: var(--gold);
+  opacity: .5;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.15;
+}
+.section-title em { color: var(--gold); font-style: italic; }
+
+.mission-text {
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--night);
+}
+
+.quote-card {
+  border: 1px solid rgba(201,150,58,.8);
+  padding: 2.4rem 2rem;
+  border-radius: 4px;
+  background: #6387b9;
+  position: relative;
+}
+.quote-card::before {
+  content: '\201C';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  color: var(--gold);
+  opacity: .2;
+  line-height: 1;
+  position: absolute;
+  top: .5rem;
+  left: 1.2rem;
+}
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.65;
+}
+.quote-author {
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #f18d37;
+  font-weight: 500;
+  margin-top: 1.2rem;
+}
+
+/* ═══════════════════════════════════════════════
+   GALERIE GRILLE IMMERSIVE
+═══════════════════════════════════════════════ */
+.gallery-grid {
+  background: var(--night);
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 380px 300px;
+  gap: 3px;
+}
+
+.g-item {
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.g-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease, filter .6s ease;
+  display: block;
+}
+.g-item:hover img {
+  transform: scale(1.06);
+  filter: brightness(.85);
+}
+.g-main { grid-column: 1; grid-row: 1 / 3; }
+
+.g-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,12,18,.8) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity .35s;
+  display: flex; align-items: flex-end;
+  padding: 1.8rem;
+}
+.g-item:hover .g-overlay { opacity: 1; }
+
+.g-label { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+.g-caption { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--white); font-style: italic; }
+
+/* country badge top-right */
+.g-badge {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: rgba(8,12,18,.6);
+  border: 1px solid rgba(201,150,58,.3);
+  backdrop-filter: blur(8px);
+  font-size: .65rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 4px 10px;
+  border-radius: 100px;
+  opacity: 0;
+  transition: opacity .3s .1s;
+}
+.g-item:hover .g-badge { opacity: 1; }
+
+@media (max-width: 767px) {
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 250px 210px 210px;
+  }
+  .g-main { grid-column: 1 / 3; grid-row: 1; }
+}
+
+/* ═══════════════════════════════════════════════
+   STATS STRIP
+═══════════════════════════════════════════════ */
+.stats-band {
+  background: var(--gold);
+  padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.stats-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.stat-box { text-align: center; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.2rem;
+  font-weight: 600;
+  color: var(--night);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.stat-label {
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: white;
+  margin-top: .4rem;
+  font-weight: 500;
+}
+.stat-sep {
+  width: 1px; height: 60px;
+  background: rgba(8,12,18,.15);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION: NOS PROGRAMMES
+═══════════════════════════════════════════════ */
+.programmes {
+  background: var(--cream);
+  padding: 8rem 0;
+}
+
+.prog-card {
+  background: var(--white);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(18,25,41,.07);
+  transition: transform .35s, box-shadow .35s;
+}
+.prog-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(18,25,41,.1); }
+
+.prog-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(.9);
+  transition: filter .4s, transform .5s;
+}
+.prog-card:hover .prog-img { filter: saturate(1); transform: scale(1.03); }
+
+.prog-img-wrap { overflow: hidden; }
+
+.prog-body { padding: 1.8rem; }
+
+.prog-tag {
+  display: inline-block;
+  font-size: .62rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,150,58,.4);
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.prog-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .7rem;
+  line-height: 1.2;
+}
+
+.prog-desc {
+  font-size: .88rem;
+  font-weight: 300;
+  color: rgba(18,25,41,.6);
+  line-height: 1.75;
+}
+
+.prog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  text-decoration: none;
+  margin-top: 1.2rem;
+  transition: gap .2s;
+}
+.prog-link:hover { gap: .7rem; color: var(--gold); }
+
+/* ═══════════════════════════════════════════════
+   GALERIE MASONRY FILTRABLE
+═══════════════════════════════════════════════ */
+.galerie-masonry {
+  background: var(--ink);
+  padding: 8rem 0 5rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 3rem;
+}
+
+.f-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.4);
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .45rem 1.1rem;
+  border-radius: var(--r);
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  transition: all .2s;
+}
+.f-btn:hover { border-color: rgba(201,150,58,.4); color: rgba(255,255,255,.7); }
+.f-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--night);
+}
+
+.masonry-wrap {
+  column-count: 3;
+  column-gap: 8px;
+}
+
+.m-item {
+  break-inside: avoid;
+  margin-bottom: 8px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: opacity .35s, transform .35s;
+}
+.m-item img {
+  width: 100%;
+  display: block;
+  transition: transform .45s ease;
+}
+.m-item:hover img { transform: scale(1.05); }
+
+.m-item.hidden {
+  opacity: 0;
+  transform: scale(.96);
+  pointer-events: none;
+}
+
+.m-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,12,18,.8) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity .3s;
+  display: flex; align-items: flex-end;
+  padding: 1rem;
+}
+.m-item:hover .m-overlay { opacity: 1; }
+
+.m-tag {
+  display: inline-block;
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,150,58,.4);
+  padding: 2px 7px;
+  border-radius: 100px;
+  margin-bottom: 3px;
+}
+.m-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .95rem;
+  color: var(--white);
+  font-style: italic;
+}
+
+/* Load more */
+.btn-more {
+  display: inline-block;
+  border: 1px solid rgba(201,150,58,.35);
+  color: var(--gold);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .9rem 2.8rem;
+  border-radius: var(--r);
+  text-decoration: none;
+  transition: background .2s, color .2s;
+  font-weight: 400;
+}
+.btn-more:hover { background: rgba(201,150,58,.1); color: var(--gold-lt); }
+
+@media (max-width: 767px) {
+  .masonry-wrap { column-count: 2; }
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION: LE MONDE — CARTE STYLISÉE
+═══════════════════════════════════════════════ */
+.monde-section {
+  background: var(--night);
+  padding: 8rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.region-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: 3rem;
+}
+.region-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border: 1px solid rgba(201,150,58,.2);
+  color: rgba(255,255,255,.4);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .4rem 1rem;
+  border-radius: 100px;
+  font-weight: 500;
+  transition: all .25s;
+  cursor: pointer;
+}
+.region-pill .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: .5;
+}
+.region-pill:hover, .region-pill.active {
+  border-color: rgba(201,150,58,.6);
+  color: var(--gold);
+}
+.region-pill.active .dot { opacity: 1; }
+
+.pays-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: .6rem;
+  max-height: 340px;
+  overflow: hidden;
+  position: relative;
+}
+.pays-grid::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to top, var(--night), transparent);
+}
+
+.pays-item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .7rem .9rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,.06);
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.pays-item:hover { border-color: rgba(201,150,58,.3); background: rgba(201,150,58,.04); }
+.pays-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.pays-name { font-size: .8rem; color: rgba(255,255,255,.45); font-weight: 400; }
+
+/* ═══════════════════════════════════════════════
+   SECTION: TÉMOIGNAGES
+═══════════════════════════════════════════════ */
+.testimonials {
+  background: var(--cream);
+  padding: 8rem 0;
+  overflow: hidden;
+}
+
+.testi-track {
+  display: flex;
+  gap: 1.5rem;
+  animation: marquee-testi 40s linear infinite;
+  width: max-content;
+}
+.testimonials:hover .testi-track { animation-play-state: paused; }
+
+@keyframes marquee-testi {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.testi-card {
+  width: 360px;
+  flex-shrink: 0;
+  border: 1px solid rgba(18,25,41,.08);
+  background: var(--white);
+  border-radius: 4px;
+  padding: 2rem;
+}
+.testi-stars { color: var(--gold); font-size: .85rem; letter-spacing: .1em; margin-bottom: 1rem; }
+.testi-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1.7;
+  margin-bottom: 1.4rem;
+}
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+.testi-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(201,150,58,.3);
+}
+.testi-name { font-size: .8rem; font-weight: 500; color: var(--ink); }
+.testi-role { font-size: .7rem; color: rgba(18,25,41,.4); letter-spacing: .04em; }
+
+/* ═══════════════════════════════════════════════
+   SECTION: CTA DON
+═══════════════════════════════════════════════ */
+.cta-don {
+  background: var(--night);
+  padding: 9rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-don::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,150,58,.12) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cta-don .section-title { color: var(--white); }
+
+.btn-primary {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--night);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 1.05rem 3rem;
+  border-radius: var(--r);
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.btn-primary:hover { background: var(--gold-lt); color: var(--night); transform: translateY(-2px); }
+
+.btn-outline {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,.25);
+  color: rgba(255,255,255,.6);
+  font-size: .78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 1.05rem 2.4rem;
+  border-radius: var(--r);
+  text-decoration: none;
+  transition: border-color .2s, color .2s;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,.45); color: rgba(255,255,255,.85); }
+
+/* Donation amounts */
+.don-amounts {
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.don-amt {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  color: rgba(255,255,255,.55);
+  font-size: .85rem;
+  letter-spacing: .04em;
+  padding: .7rem 1.5rem;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all .2s;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+}
+.don-amt:hover, .don-amt.active {
+  border-color: rgba(201,150,58,.5);
+  background: rgba(201,150,58,.08);
+  color: var(--gold);
+}
+
+/* ═══════════════════════════════════════════════
+   NEWSLETTER BAND
+═══════════════════════════════════════════════ */
+.newsletter-band {
+  background: var(--cream);
+  border-top: 1px solid rgba(18,25,41,.07);
+  border-bottom: 1px solid rgba(18,25,41,.07);
+  padding: 4rem 0;
+}
+.nl-form {
+  display: flex;
+  gap: .5rem;
+  max-width: 440px;
+  width: 100%;
+}
+.nl-input {
+  flex: 1;
+  border: 1px solid rgba(18,25,41,.15);
+  border-radius: var(--r);
+  padding: .75rem 1.2rem;
+  font-family: 'Jost', sans-serif;
+  font-size: .85rem;
+  color: var(--ink);
+  background: var(--white);
+  outline: none;
+  transition: border-color .2s;
+}
+.nl-input:focus { border-color: var(--gold); }
+.nl-btn {
+  background: var(--ink);
+  color: var(--white);
+  border: none;
+  border-radius: var(--r);
+  padding: .75rem 1.5rem;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-family: 'Jost', sans-serif;
+  cursor: pointer;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.nl-btn:hover { background: var(--gold); }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer {
+  background: #6387b9;
+  padding: 5rem 0 2.5rem;
+  border-top: 1px solid rgba(201,150,58,.08);
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: .04em;
+  margin-bottom: .8rem;
+}
+.footer-desc {
+  font-size: .8rem;
+  font-weight: 300;
+  color: white;
+  line-height: 1.8;
+  max-width: 240px;
+}
+.footer-head {
+  font-size: .62rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 1.4rem;
+}
+.footer-link {
+  display: block;
+  color: white;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 300;
+  margin-bottom: .65rem;
+  transition: color .2s;
+}
+.footer-link:hover { color: var(--gold); }
+
+.social-row {
+  display: flex; gap: .7rem; margin-top: 1.5rem;
+}
+.social-btn {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--night);
+  text-decoration: none;
+  font-size: .85rem;
+  transition: border-color .2s, color .2s;
+}
+.social-btn:hover { border-color: rgba(201,150,58,.5); color: var(--gold); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.06);
+  margin-top: 3.5rem;
+  padding-top: 1.8rem;
+  font-size: .72rem;
+  color:var(--night);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.footer-bottom a { color: var(--night); text-decoration: none; }
+.footer-bottom a:hover { color: rgba(255,255,255,.4); }
+
+/* ═══════════════════════════════════════════════
+   SCROLL ANIMATIONS (Intersection Observer)
+═══════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .85s cubic-bezier(.16,1,.3,1), transform .85s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+.reveal-d4 { transition-delay: .4s; }
+
+/* ═══════════════════════════════════════════════
+   COUNTER ANIMATION
+═══════════════════════════════════════════════ */
+.stat-num { will-change: contents; }
+
+/* ═══════════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════════ */
+.text-gold { color: var(--gold); }
+.text-mist { color: rgba(255,255,255,.45); }
+.ff-serif { font-family: 'Cormorant Garamond', serif; }
+
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-star"></div>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav class="site-nav d-flex align-items-center justify-content-between" id="mainNav">
+  <a class="nav-brand" href="#">
+    <img src="logo-constellation.png" alt="" style="width: 70px;">
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#">Qui sommes-nous?</a></li>
+    <li><a href="#">Les groupes de peinture</a></li>
+    <li><a href="constellation_oeuvres.html">Les peintures des enfants</a></li>
+    <li><a href="#">Nouvelles</a></li>
+    <li><a href="#">Nous soutenir</a></li>
+    <li><a href="#">S’impliquer</a></li>
+    <li><a href="#">Cadeaux</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <a href="#don" class="btn-don d-none d-lg-inline-block">Faire un don</a>
+  <button class="nav-toggler" id="navToggler" aria-label="Menu">☰</button>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="#">Qui sommes-nous?</a>
+  <a href="#">Les groupes de peinture</a>
+  <a href="constellation_oeuvres.html">Les peintures des enfants</a>
+  <a href="#">Nouvelles</a>
+  <a href="#">Nous soutenir</a>
+  <a href="#">S’impliquer</a>
+  <a href="#">Cadeaux</a>
+  <a href="#contact">Contact</a>
+  <a href="#don" style="color:var(--gold);">Faire un don →</a>
+</div>
+
+<!-- ════════ HERO SLIDER ════════ -->
+<section class="hero-slider" id="heroSlider">
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=1600&q=85')"></div>
+    <div class="slide-vignette"></div>
+    <div class="slide-content">
+      <p class="slide-eyebrow">✦ Association internationale depuis 2004</p>
+      <h1 class="slide-title">L'art comme chemin vers <br>un monde <em>relié</em></h1>
+      <p class="slide-text">Des ateliers de peinture animés par des artistes bénévoles locaux pour des enfants issus de milieux défavorisés, sur quatre continents.</p>
+      <a href="#mission" class="slide-cta">Découvrir notre mission <span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=1600&q=85')"></div>
+    <div class="slide-vignette"></div>
+    <div class="slide-content">
+      <p class="slide-eyebrow">✦ Ateliers peinture · 40+ pays</p>
+      <h1 class="slide-title">Créer, partager,<br><em>grandir ensemble</em></h1>
+      <p class="slide-text">Des espaces de rencontre, d'apprentissage et de créativité offerts aux enfants chaque semaine, partout dans le monde.</p>
+      <a href="#programmes" class="slide-cta">Voir les programmes <span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1600&q=85')"></div>
+    <div class="slide-vignette"></div>
+    <div class="slide-content">
+      <p class="slide-eyebrow">✦ Rejoindre Constellation</p>
+      <h1 class="slide-title">Ensemble, allumons<br><em>plus d'étoiles</em></h1>
+      <p class="slide-text">Votre soutien finance directement les ateliers, le matériel et la formation des artistes bénévoles à travers le monde.</p>
+      <a href="#don" class="slide-cta">Je fais un don <span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <button class="slider-arrow slider-prev" id="sliderPrev">&#8592;</button>
+  <button class="slider-arrow slider-next" id="sliderNext">&#8594;</button>
+
+  <div class="slider-dots" id="sliderDots">
+    <div class="slider-dot active"></div>
+    <div class="slider-dot"></div>
+    <div class="slider-dot"></div>
+  </div>
+
+  <div class="slide-counter">
+    <span class="current" id="slideNum">1</span><span>/</span><span>3</span>
+  </div>
+
+  <div class="slide-progress" id="slideProgress"></div>
+</section>
+
+
+<!-- ════════ MISSION INTRO ════════ -->
+<section class="mission-intro" id="mission">
+  <div class="container position-relative" style="z-index:2;">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <p class="eyebrow reveal">Notre mission</p>
+        <h2 class="section-title mb-4 reveal reveal-d1">
+          L'art pour grandir,<br>le partage pour <em>relier</em>
+        </h2>
+        <p class="mission-text mb-4 reveal reveal-d2">
+          Fondée en 2004, l'association Constellation convainc que l'expression artistique est un levier puissant d'épanouissement personnel pour les enfants les plus vulnérables. Chaque semaine, des centaines d'ateliers s'ouvrent dans des quartiers défavorisés, des camps de réfugiés, des villages reculés.
+        </p>
+        <p class="mission-text mb-4 reveal reveal-d2">
+          Nos artistes bénévoles — peintres, sculpteurs, illustrateurs — partagent non seulement leur technique, mais leur regard sur le monde. Ce don de soi crée des liens durables qui transcendent les frontières culturelles et linguistiques.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4 reveal reveal-d3">
+          <a href="#galerie" class="btn-primary" style="background-color: #f18d37; color: white;">Voir la galerie</a>
+          <a href="#programmes" class="btn-outline" style="border:1px solid rgba(0,0,0,.22);color:rgba(0,0,0,.55);padding:.9rem 2rem;text-decoration:none;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:all .2s;display:inline-block;">Nos programmes</a>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1 reveal reveal-d2">
+        <div class="quote-card mb-4">
+          <div class="quote-text">"Peindre m'a appris à voir ce qui est beau en moi. Avant l'atelier, je pensais que je n'avais rien à offrir au monde."</div>
+          <div class="quote-author">✦ Amara, 12 ans — Atelier de Cotonou, Bénin</div>
+        </div>
+        <div class="row g-3 mt-1">
+          <div class="col-6">
+            <div style="border:1px solid rgba(201,150,58,.12);padding:1.4rem;border-radius:3px;background:#6387b9;">
+              <div class="ff-serif text-gold" style="font-size:2rem;font-weight:600;">12 000</div>
+              <div style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-top:.2rem;">Enfants accompagnés</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="border:1px solid rgba(201,150,58,.12);padding:1.4rem;border-radius:3px;background:#6387b9;">
+              <div class="ff-serif text-gold" style="font-size:2rem;font-weight:600;">500+</div>
+              <div style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-top:.2rem;">Artistes bénévoles</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ GALERIE GRILLE ════════ -->
+<div class="gallery-grid" id="galerie">
+  <div class="g-item g-main">
+    <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=900&q=80" alt="Atelier de Cotonou">
+    <div class="g-overlay">
+      <div><div class="g-label">Bénin</div><div class="g-caption">Atelier de Cotonou, 2024</div></div>
+    </div>
+    <div class="g-badge">Afrique</div>
+  </div>
+  <div class="g-item">
+    <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=600&q=80" alt="Atelier de Mumbai">
+    <div class="g-overlay">
+      <div><div class="g-label">Inde</div><div class="g-caption">Atelier de Mumbai</div></div>
+    </div>
+    <div class="g-badge">Asie</div>
+  </div>
+  <div class="g-item">
+    <img src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=600&q=80" alt="Atelier de Salvador">
+    <div class="g-overlay">
+      <div><div class="g-label">Brésil</div><div class="g-caption">Atelier de Salvador</div></div>
+    </div>
+    <div class="g-badge">Amérique</div>
+  </div>
+  <div class="g-item">
+    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=80" alt="Atelier de Phnom Penh">
+    <div class="g-overlay">
+      <div><div class="g-label">Cambodge</div><div class="g-caption">Atelier de Phnom Penh</div></div>
+    </div>
+    <div class="g-badge">Asie</div>
+  </div>
+  <div class="g-item">
+    <img src="https://images.unsplash.com/photo-1580136579312-94651dfd596d?w=600&q=80" alt="Atelier de Dakar">
+    <div class="g-overlay">
+      <div><div class="g-label">Sénégal</div><div class="g-caption">Atelier de Dakar</div></div>
+    </div>
+    <div class="g-badge">Afrique</div>
+  </div>
+</div>
+
+
+<!-- ════════ STATS BAND ════════ -->
+<div class="stats-band">
+  <div class="container">
+    <div class="d-flex justify-content-center align-items-center gap-5 flex-wrap">
+      <div class="stat-box reveal">
+        <div class="stat-num" data-target="12000">0</div>
+        <div class="stat-label">Enfants accompagnés</div>
+      </div>
+      <div class="stat-sep d-none d-md-block"></div>
+      <div class="stat-box reveal reveal-d1">
+        <div class="stat-num" data-target="40" data-suffix="+">0</div>
+        <div class="stat-label">Pays actifs</div>
+      </div>
+      <div class="stat-sep d-none d-md-block"></div>
+      <div class="stat-box reveal reveal-d2">
+        <div class="stat-num" data-target="500" data-suffix="+">0</div>
+        <div class="stat-label">Artistes bénévoles</div>
+      </div>
+      <div class="stat-sep d-none d-md-block"></div>
+      <div class="stat-box reveal reveal-d3">
+        <div class="stat-num" data-target="20" data-suffix=" ans">0</div>
+        <div class="stat-label">D'engagement</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ PROGRAMMES ════════ -->
+<section class="programmes" id="programmes">
+  <div class="container">
+    <div class="row justify-content-between align-items-end mb-5">
+      <div class="col-lg-5">
+        <p class="eyebrow reveal">Nos programmes</p>
+        <h2 class="section-title reveal reveal-d1">Des initiatives<br>qui <em>transforment</em></h2>
+      </div>
+      <div class="col-lg-4">
+        <p class="reveal reveal-d2" style="font-size:.9rem;font-weight:300;color:rgba(18,25,41,.55);line-height:1.8;">Chaque programme est conçu avec et pour les communautés locales, en partenariat avec des artistes et des acteurs associatifs du territoire.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="prog-card">
+          <div class="prog-img-wrap">
+            <img class="prog-img" src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=700&q=75" alt="Ateliers peinture">
+          </div>
+          <div class="prog-body">
+            <span class="prog-tag">Flagship</span>
+            <div class="prog-title">Ateliers peinture hebdomadaires</div>
+            <p class="prog-desc">Chaque semaine, des enfants se retrouvent pour créer, explorer les couleurs et exprimer leur vécu sous la guidance d'un artiste bénévole local.</p>
+            <a href="#" class="prog-link">En savoir plus <span>→</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-d1">
+        <div class="prog-card">
+          <div class="prog-img-wrap">
+            <img class="prog-img" src="https://images.unsplash.com/photo-1580136579312-94651dfd596d?w=700&q=75" alt="Formation artistes">
+          </div>
+          <div class="prog-body">
+            <span class="prog-tag">Formation</span>
+            <div class="prog-title">Formation des artistes bénévoles</div>
+            <p class="prog-desc">Un programme de formation pédagogique qui prépare les artistes à accompagner des enfants en situation de vulnérabilité avec bienveillance et professionnalisme.</p>
+            <a href="#" class="prog-link">En savoir plus <span>→</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-d2">
+        <div class="prog-card">
+          <div class="prog-img-wrap">
+            <img class="prog-img" src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=700&q=75" alt="Expositions">
+          </div>
+          <div class="prog-body">
+            <span class="prog-tag">Valorisation</span>
+            <div class="prog-title">Expositions & galerie en ligne</div>
+            <p class="prog-desc">Les œuvres des enfants sont exposées localement et valorisées sur notre galerie numérique, offrant une reconnaissance publique à chaque créateur.</p>
+            <a href="#galerie" class="prog-link">Voir la galerie <span>→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ GALERIE MASONRY ════════ -->
+<section class="galerie-masonry" id="galerie-complete">
+  <div class="container">
+    <div class="row align-items-end mb-4">
+      <div class="col-lg-6">
+        <p class="eyebrow reveal" style="color:var(--gold);">Galerie complète</p>
+        <h2 class="section-title text-white reveal reveal-d1">Les œuvres nées<br>de nos <em>ateliers</em></h2>
+      </div>
+      <div class="col-lg-5 offset-lg-1 text-lg-end reveal reveal-d2">
+        <p style="color:rgba(255,255,255,.3);font-size:.85rem;font-weight:300;line-height:1.8;">Chaque œuvre est créée par un enfant participant à nos ateliers, avec le soutien d'un artiste bénévole local.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar reveal">
+      <button class="f-btn active" data-filter="all">Tout voir</button>
+      <button class="f-btn" data-filter="afrique">Afrique</button>
+      <button class="f-btn" data-filter="asie">Asie</button>
+      <button class="f-btn" data-filter="amerique">Amérique</button>
+      <button class="f-btn" data-filter="europe">Europe</button>
+    </div>
+
+    <div class="masonry-wrap" id="masonry">
+      <div class="m-item" data-region="afrique">
+        <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=500&q=75" alt="Cotonou">
+        <div class="m-overlay"><div><div class="m-tag">Bénin</div><div class="m-caption">Atelier de Cotonou, 2024</div></div></div>
+      </div>
+      <div class="m-item" data-region="asie">
+        <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=500&q=75" alt="Mumbai">
+        <div class="m-overlay"><div><div class="m-tag">Inde</div><div class="m-caption">Atelier de Mumbai, 2024</div></div></div>
+      </div>
+      <div class="m-item" data-region="amerique">
+        <img src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=500&q=75" alt="Salvador">
+        <div class="m-overlay"><div><div class="m-tag">Brésil</div><div class="m-caption">Atelier de Salvador, 2023</div></div></div>
+      </div>
+      <div class="m-item" data-region="asie">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500&q=75" alt="Phnom Penh">
+        <div class="m-overlay"><div><div class="m-tag">Cambodge</div><div class="m-caption">Atelier de Phnom Penh, 2024</div></div></div>
+      </div>
+      <div class="m-item" data-region="afrique">
+        <img src="https://images.unsplash.com/photo-1580136579312-94651dfd596d?w=500&q=75" alt="Dakar">
+        <div class="m-overlay"><div><div class="m-tag">Sénégal</div><div class="m-caption">Atelier de Dakar, 2023</div></div></div>
+      </div>
+      <div class="m-item" data-region="europe">
+        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&q=75" alt="Paris">
+        <div class="m-overlay"><div><div class="m-tag">France</div><div class="m-caption">Atelier de Paris, 2024</div></div></div>
+      </div>
+      <div class="m-item" data-region="afrique">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=75" alt="Nairobi">
+        <div class="m-overlay"><div><div class="m-tag">Kenya</div><div class="m-caption">Atelier de Nairobi, 2023</div></div></div>
+      </div>
+      <div class="m-item" data-region="amerique">
+        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=500&q=75" alt="Lima">
+        <div class="m-overlay"><div><div class="m-tag">Pérou</div><div class="m-caption">Atelier de Lima, 2024</div></div></div>
+      </div>
+      <div class="m-item" data-region="asie">
+        <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=500&q=75" alt="Manille">
+        <div class="m-overlay"><div><div class="m-tag">Philippines</div><div class="m-caption">Atelier de Manille, 2023</div></div></div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="#" class="btn-more">Charger plus d'œuvres ↓</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ LE MONDE ════════ -->
+<section class="monde-section" id="le-monde">
+  <div class="container position-relative" style="z-index:2;">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <p class="eyebrow reveal" style="color:var(--gold);">Présence mondiale</p>
+        <h2 class="section-title text-white mb-4 reveal reveal-d1">Constellation dans<br><em>40+ pays</em></h2>
+        <p class="reveal reveal-d2" style="font-size:.9rem;font-weight:300;color:rgba(255,255,255,.4);line-height:1.85;margin-bottom:2rem;">De l'Afrique subsaharienne aux îles du Pacifique, chaque atelier s'inscrit dans un tissu associatif local, avec des partenaires qui partagent nos valeurs d'inclusion et de dignité.</p>
+
+        <div class="region-pills reveal reveal-d3">
+          <div class="region-pill active" data-region="afrique"><span class="dot"></span>Afrique</div>
+          <div class="region-pill" data-region="asie"><span class="dot"></span>Asie</div>
+          <div class="region-pill" data-region="amerique"><span class="dot"></span>Amériques</div>
+          <div class="region-pill" data-region="europe"><span class="dot"></span>Europe</div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="pays-grid reveal reveal-d1" id="paysGrid">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ TÉMOIGNAGES ════════ -->
+<section class="testimonials">
+  <div class="container mb-5">
+    <p class="eyebrow reveal">Ils témoignent</p>
+    <h2 class="section-title reveal reveal-d1">Des voix qui <em>comptent</em></h2>
+  </div>
+  <div style="overflow:hidden;">
+    <div class="testi-track" id="testiTrack">
+      <!-- 8 cards (duplicated for infinite loop) -->
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ CTA DON ════════ -->
+<section class="cta-don" id="don">
+  <div class="container position-relative" style="z-index:2;">
+    <p class="eyebrow justify-content-center reveal" style="color:var(--gold);">Rejoindre Constellation</p>
+    <h2 class="section-title text-white mb-3 reveal reveal-d1">Ensemble, nous pouvons<br>allumer <em>plus d'étoiles</em></h2>
+    <p class="reveal reveal-d2" style="color:rgba(255,255,255,.35);font-size:.95rem;font-weight:300;margin-bottom:2.5rem;">Votre don finance directement les ateliers, le matériel et la formation des artistes bénévoles.</p>
+
+    <div class="don-amounts reveal reveal-d2">
+      <div class="don-amt" onclick="selectDon(this)">15 €</div>
+      <div class="don-amt active" onclick="selectDon(this)">30 €</div>
+      <div class="don-amt" onclick="selectDon(this)">50 €</div>
+      <div class="don-amt" onclick="selectDon(this)">100 €</div>
+      <div class="don-amt" onclick="selectDon(this)">Montant libre</div>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3 flex-wrap reveal reveal-d3">
+      <a href="#" class="btn-primary">Je fais un don</a>
+      <a href="#" class="btn-outline">Devenir bénévole</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ NEWSLETTER ════════ -->
+<div class="newsletter-band">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6 reveal">
+        <p class="eyebrow" style="color:var(--gold);">Restez informé</p>
+        <h3 class="ff-serif" style="font-size:1.7rem;font-weight:300;color:var(--ink);">Recevez nos nouvelles<br><em>des ateliers du monde</em></h3>
+      </div>
+      <div class="col-lg-5 offset-lg-1 reveal reveal-d1">
+        <div class="nl-form">
+          <input class="nl-input" type="email" placeholder="Votre adresse email">
+          <button class="nl-btn">S'inscrire</button>
+        </div>
+        <p style="font-size:.72rem;color:rgba(18,25,41,.3);margin-top:.6rem;font-weight:300;">Pas de spam, désinscription en un clic.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ FOOTER ════════ -->
+<footer id="contact">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand"><img src="logo-constellation.png" alt="" style="width: 90px;"></div>
+        <p class="footer-desc">Association à but non lucratif, active depuis plus de 20 ans dans 40+ pays. Reconnue d'utilité publique.</p>
+        <div class="social-row">
+          <a href="#" class="social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="social-btn" aria-label="Instagram">&#x25A1;</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2 offset-lg-1">
+        <div class="footer-head">Association</div>
+        <a href="#" class="footer-link">Notre mission</a>
+        <a href="#" class="footer-link">L'équipe</a>
+        <a href="#" class="footer-link">Rapports annuels</a>
+        <a href="#" class="footer-link">Presse</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-head">Programmes</div>
+        <a href="#" class="footer-link">Ateliers peinture</a>
+        <a href="#" class="footer-link">Formation artistes</a>
+        <a href="#" class="footer-link">Expositions</a>
+        <a href="#" class="footer-link">La galerie</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-head">Agir</div>
+        <a href="#" class="footer-link">Faire un don</a>
+        <a href="#" class="footer-link">Devenir bénévole</a>
+        <a href="#" class="footer-link">Partenariats</a>
+        <a href="#" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Constellation. Tous droits réservés.</span>
+      <span><a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ─── Cursor star ─── */
+const cursor = document.getElementById('cursor-star');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  cursor.style.opacity = '1';
+});
+document.addEventListener('mouseleave', () => { cursor.style.opacity = '0'; });
+
+/* ─── Navbar scroll ─── */
+document.addEventListener('DOMContentLoaded', function() {
+  const navToggler = document.getElementById('navToggler');
+  const navMobile = document.getElementById('navMobile');
+  const siteNav = document.getElementById('mainNav');
+  
+  // Toggle menu mobile
+  navToggler.addEventListener('click', function() {
+    this.classList.toggle('active');
+    navMobile.classList.toggle('open');
+    document.body.style.overflow = navMobile.classList.contains('open') ? 'hidden' : '';
+  });
+  
+  // Fermer le menu au clic sur un lien
+  navMobile.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navToggler.classList.remove('active');
+      navMobile.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+  
+  // Effet scroll (navbar rétrécie)
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    
+    if (currentScroll > 50) {
+      siteNav.classList.add('scrolled');
+    } else {
+      siteNav.classList.remove('scrolled');
+    }
+    
+    lastScroll = currentScroll;
+  });
+  
+  // Active link selon la section
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      if (pageYOffset >= sectionTop - 200) {
+        current = section.getAttribute('id');
+      }
+    });
+    
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+});
+
+/* ─── Hero Slider ─── */
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.slider-dot');
+const progressBar = document.getElementById('slideProgress');
+const slideNum = document.getElementById('slideNum');
+let current = 0;
+let timer, progressTimer;
+const DURATION = 6000;
+
+function goTo(n) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  slideNum.textContent = current + 1;
+  resetProgress();
+}
+
+function resetProgress() {
+  progressBar.style.transition = 'none';
+  progressBar.style.width = '0%';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    progressBar.style.transition = `width ${DURATION}ms linear`;
+    progressBar.style.width = '100%';
+  }));
+}
+
+function startAuto() {
+  clearInterval(timer);
+  timer = setInterval(() => goTo(current + 1), DURATION);
+}
+
+document.getElementById('sliderPrev').addEventListener('click', () => { goTo(current - 1); startAuto(); });
+document.getElementById('sliderNext').addEventListener('click', () => { goTo(current + 1); startAuto(); });
+dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); startAuto(); }));
+
+// Touch swipe
+let touchX = 0;
+document.getElementById('heroSlider').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+document.getElementById('heroSlider').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 50) { goTo(current + (dx < 0 ? 1 : -1)); startAuto(); }
+});
+
+resetProgress();
+startAuto();
+
+/* ─── Scroll reveal ─── */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: .12 });
+reveals.forEach(r => io.observe(r));
+
+/* ─── Animated counters ─── */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+  function step(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 4);
+    const val = Math.round(ease * target);
+    el.textContent = val.toLocaleString('fr-FR') + suffix;
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const counters = document.querySelectorAll('.stat-num[data-target]');
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { animateCounter(e.target); counterIO.unobserve(e.target); }
+  });
+}, { threshold: .5 });
+counters.forEach(c => counterIO.observe(c));
+
+/* ─── Masonry filter ─── */
+document.querySelectorAll('.f-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.filter;
+    document.querySelectorAll('.m-item').forEach(item => {
+      if (filter === 'all' || item.dataset.region === filter) {
+        item.classList.remove('hidden');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+  });
+});
+
+/* ─── Region pills — pays grid ─── */
+const paysData = {
+  afrique: ['Bénin','Sénégal','Côte d\'Ivoire','Kenya','Madagascar','Cameroun','Togo','Burkina Faso','Ghana','Éthiopie','Rwanda','Mali'],
+  asie: ['Inde','Cambodge','Philippines','Vietnam','Bangladesh','Myanmar','Népal','Sri Lanka','Pakistan','Laos'],
+  amerique: ['Brésil','Pérou','Colombie','Haïti','Guatemala','Honduras','Bolivie','Équateur','Nicaragua'],
+  europe: ['France','Belgique','Portugal','Espagne','Grèce','Italie','Roumanie']
+};
+
+const grid = document.getElementById('paysGrid');
+
+function renderPays(region) {
+  grid.innerHTML = '';
+  (paysData[region] || []).forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'pays-item';
+    div.innerHTML = `<span class="pays-dot"></span><span class="pays-name">${p}</span>`;
+    grid.appendChild(div);
+  });
+}
+
+document.querySelectorAll('.region-pill').forEach(pill => {
+  pill.addEventListener('click', function() {
+    document.querySelectorAll('.region-pill').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+    renderPays(this.dataset.region);
+  });
+});
+renderPays('afrique');
+
+/* ─── Témoignages marquee ─── */
+const testimonials = [
+  { name: 'Sophie Martin', role: 'Artiste bénévole, Paris', quote: 'Animer ces ateliers m\'a transformée autant que les enfants. On donne de son temps, mais on repart avec tellement plus.' },
+  { name: 'Kwame Asante', role: 'Partenaire local, Accra', quote: 'Constellation a su s\'adapter à notre réalité. Ils écoutent avant d\'agir. C\'est rare et précieux.' },
+  { name: 'Isabelle Lefèvre', role: 'Donatrice régulière', quote: 'Je vois où va chaque euro que je donne. La transparence et l\'impact concret m\'ont convaincue de m\'engager sur la durée.' },
+  { name: 'Priya Nair', role: 'Bénévole, Mumbai', quote: 'Ces enfants peignent avec une liberté que beaucoup d\'adultes ont perdue. C\'est humiliant et magnifique à la fois.' },
+  { name: 'Carlos Mendoza', role: 'Directeur d\'école partenaire, Lima', quote: 'Depuis l\'arrivée de l\'atelier, nous observons une amélioration notable de la confiance en soi des élèves participants.' },
+  { name: 'Aïcha Diallo', role: 'Mère d\'un enfant participant, Dakar', quote: 'Mon fils est plus serein, plus expressif. Il a trouvé un espace qui lui appartient vraiment.' },
+  { name: 'Jan Horak', role: 'Mécène institutionnel', quote: 'Rares sont les associations qui conjuguent ainsi rigueur gestionnaire et authenticité humaine. Un modèle à suivre.' },
+  { name: 'Linh Nguyen', role: 'Coordinatrice régionale, Hanoi', quote: 'Chaque atelier est une constellation à lui seul : des points de lumière qui se rejoignent pour former quelque chose de grand.' },
+];
+
+const track = document.getElementById('testiTrack');
+const all = [...testimonials, ...testimonials]; // duplicate for loop
+all.forEach(t => {
+  const div = document.createElement('div');
+  div.className = 'testi-card';
+  div.innerHTML = `
+    <div class="testi-stars">✦ ✦ ✦ ✦ ✦</div>
+    <p class="testi-quote">"${t.quote}"</p>
+    <div class="testi-author">
+      <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--ink));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:600;font-family:'Cormorant Garamond',serif;flex-shrink:0;">${t.name[0]}</div>
+      <div>
+        <div class="testi-name">${t.name}</div>
+        <div class="testi-role">${t.role}</div>
+      </div>
+    </div>`;
+  track.appendChild(div);
+});
+
+/* ─── Don amount selector ─── */
+function selectDon(el) {
+  document.querySelectorAll('.don-amt').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
